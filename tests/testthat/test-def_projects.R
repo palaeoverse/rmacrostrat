@@ -6,5 +6,5 @@ test_that("def_projects works", {
                                            # wrong type
                                            project_id = "test"),
                           warn_args = list(project_id = -604),
-                          col_no = 9, check_null = TRUE)
+                          col_no = 12, check_null = TRUE)
 })
