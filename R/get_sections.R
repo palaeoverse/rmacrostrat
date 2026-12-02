@@ -144,13 +144,11 @@
 #' @details More information can be found for the inputs for this function
 #' using the definition functions (beginning with \code{defs_}).
 #'
-#' @examples
-#' \donttest{
+#' @examplesIf interactive()
 #' # Get sections within a specified column
 #' ex1 <- get_sections(column_id = 10)
 #' # Get sections at a specific geographic coordinate
 #' ex2 <- get_sections(lng = -110.9, lat = 48.4)
-#' }
 #' @export
 #' @family macrostrat
 get_sections <- function(section_id = NULL, column_id = NULL, unit_id = NULL,

@@ -148,14 +148,14 @@ Christopher D. Dean
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 # Return measurements based on their specific IDs
 ex1 <- get_measurements(measure_id = c(353, 354))
 # Return measurements based on the ID of a specific measurement definition
 ex2 <- get_measurements(measurement_id = 42)
 # Return measurements for a specific measurement type
 ex3 <- get_measurements(measurement = "SiO2")
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 External data:

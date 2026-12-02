@@ -50,13 +50,13 @@ Lewis A. Jones
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 # Get all structure definitions
 ex1 <- def_structures()
 # Get subset of structure definitions
 ex2 <- def_structures(structure_id = c(1, 3))
 ex3 <- def_structures(structure_class = "igneous")
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Geologic features and attributes:

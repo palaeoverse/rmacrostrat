@@ -31,8 +31,7 @@
 #'   William Gearty
 #' @section Reviewer(s):
 #'   Bethany Allen
-#' @examples
-#' \donttest{
+#' @examplesIf interactive()
 #' # return all lithology definitions
 #' ex1 <- def_lithologies()
 #' # return a definition for sandstone
@@ -41,7 +40,6 @@
 #' ex3 <- def_lithologies(lithology_type = "sedimentary")
 #' # return definitions for lithologies using their unique ID numbers
 #' ex4 <- def_lithologies(lithology_id = c(1,5))
-#' }
 #' @export
 #' @family defs_feat
 def_lithologies <- function(lithology = NULL, lithology_group = NULL,

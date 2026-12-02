@@ -54,14 +54,14 @@ Lewis A. Jones
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 # Return all environment definitions
 ex1 <- def_environments()
 # Return subsets of environment definitions
 ex2 <- def_environments(environ = "reef")
 ex3 <- def_environments(environ_type = "carbonate")
 ex4 <- def_environments(environ_class = "marine")
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Geologic features and attributes:

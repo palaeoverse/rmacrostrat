@@ -243,7 +243,7 @@ Christopher D. Dean
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 # Return columns that overlap with a named chronostratigraphic interval
 ex1 <- get_columns(interval_name = "Permian")
 # Return columns that overlap with a specified age range
@@ -252,7 +252,7 @@ ex2 <- get_columns(age_top = 200, age_bottom = 250)
 ex3 <- get_columns(strat_name = "mancos", sf = TRUE)
 # Return the columns at a specific geographic coordinate
 ex4 <- get_columns(lat = 43, lng = -89, adjacents = TRUE)
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Macrostrat data entities:

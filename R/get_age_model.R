@@ -48,13 +48,11 @@
 #'  boundary to be dated with respect to all age information available for the
 #'  column.
 #'
-#' @examples
-#' \donttest{
+#' @examplesIf interactive()
 #'  # Get age model for specific columns by ID
 #'  ex1 <- get_age_model(column_id = c(503, 504))
 #'  # Get age model for specific sections by ID
 #'  ex2 <- get_age_model(section_id = c(65, 22))
-#' }
 #' @export
 #' @family macrostrat
 get_age_model <- function(column_id = NULL, section_id = NULL) {

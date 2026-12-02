@@ -24,14 +24,12 @@
 #'  William Gearty
 #' @section Reviewer(s):
 #'  Lewis A. Jones
-#' @examples
-#' \donttest{
+#' @examplesIf interactive()
 #' # Get all structure definitions
 #' ex1 <- def_structures()
 #' # Get subset of structure definitions
 #' ex2 <- def_structures(structure_id = c(1, 3))
 #' ex3 <- def_structures(structure_class = "igneous")
-#' }
 #' @export
 #' @family defs_feat
 def_structures <- function(structure = NULL, structure_class = NULL,

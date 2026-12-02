@@ -46,12 +46,12 @@ Christopher D. Dean
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 # Return all lithology attribute definitions
 ex1 <- def_lithology_att()
 # Return subsets of lithology attribute definitions
 ex2 <- def_lithology_att(att_type = "sed structure")
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Geologic features and attributes:

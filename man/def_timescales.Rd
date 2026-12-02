@@ -36,10 +36,10 @@ Christopher D. Dean
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
  # Retrieve all timescale definitions
  ex1 <- def_timescales()
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Timescales and time intervals:

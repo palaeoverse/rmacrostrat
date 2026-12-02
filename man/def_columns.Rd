@@ -66,14 +66,14 @@ Christopher D. Dean
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 # Return all column definitions
 ex1 <- def_columns()
 # Return subsets of column definitions
 ex2 <- def_columns(column_group_id = 17)
 ex3 <- def_columns(column_id = c(22,24))
 ex4 <- def_columns(column_name = "Eastern Kentucky")
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Macrostrat data entities:
