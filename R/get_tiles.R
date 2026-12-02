@@ -120,7 +120,7 @@
 #' }
 #' @export
 #' @importFrom protolite read_mvt_sf
-#' @importFrom httr http_error
+#' @importFrom httr content status_code
 #' @importFrom sf st_union
 #' @importFrom utils txtProgressBar setTxtProgressBar
 #' @family maps
@@ -161,18 +161,28 @@ get_tiles <- function(zoom = 0, x = NULL, y = NULL, combined = TRUE) {
   tiles_list <- list()
   cat("Retrieving tiles...\n")
   pb <- txtProgressBar(min = 0, max = length(x) * length(y), style = 3)
+  # Close the progress bar even if a download fails
+  on.exit(close(pb))
   ind <- 1
   for (i in x) {
     for (j in y) {
-      # Check if the tile exists
+      # Download the tile and check if it exists
       url <- paste0(
         "https://tiles.macrostrat.org/", "carto", "/",
         zoom, "/", i, "/", j, ".mvt"
       )
-      if (http_error(url)) {
-        stop("Tile does not exist: ", url)
+      res <- request_macrostrat(url = url)
+      if (status_code(res) == 404) {
+        macrostrat_error(paste0("Tile does not exist: ", url),
+                         "rmacrostrat_http_error", status = 404)
       }
-      tiles_list[[paste0(i, "/", j)]] <- read_mvt_sf(url)
+      check_response(res)
+      tiles_list[[paste0(i, "/", j)]] <- tryCatch(
+        read_mvt_sf(content(res, as = "raw"), zxy = c(zoom, i, j)),
+        error = function(e) {
+          unexpected_response(paste("invalid tile data:", conditionMessage(e)))
+        }
+      )
       setTxtProgressBar(pb, ind)
       ind <- ind + 1
     }
