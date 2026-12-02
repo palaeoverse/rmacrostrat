@@ -6,7 +6,8 @@ test_that("def_environments works", {
                           fail_args = list(# wrong argument
                                            environ_group = "reef",
                                            # wrong type
-                                           environ_group = 1),
+                                           environ = 1),
+                          fail_msgs = c(err$unused, err$class),
                           warn_args = list(environ_type = "test"),
                           col_no = 6, check_null = TRUE)
 })

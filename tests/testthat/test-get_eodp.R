@@ -9,6 +9,7 @@ test_that("get_eodp works", {
                                            column_group = 1,
                                            # wrong type
                                            column_id = "test"),
+                          fail_msgs = c(err$unused, err$class),
                           warn_args = list(column_id = -500),
                           col_no = 11)
   rmacrostrat_test_checks(fn = get_eodp,
@@ -21,6 +22,7 @@ test_that("get_eodp works", {
                                            column_group = 1,
                                            # wrong type
                                            column_id = "test"),
+                          fail_msgs = c(err$unused, err$class),
                           warn_args = list(column_id = -500),
                           col_no = 12)
 })

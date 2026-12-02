@@ -6,6 +6,7 @@ test_that("def_columns works", {
                                            column_system = 15,
                                            # wrong type
                                            column_name = 1),
+                          fail_msgs = c(err$unused, err$class),
                           warn_args = list(column_name = "test"),
                           col_no = 12, check_null = TRUE)
 })

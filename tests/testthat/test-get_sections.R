@@ -21,6 +21,10 @@ test_that("get_sections works", {
                                            lithology_set = "sedimentary",
                                            # wrong type
                                            section_id = "test"),
+                          fail_msgs = c(err$lng_needed, err$lat_needed,
+                                        err$age_both, err$lng_range,
+                                        err$lat_range, err$age_order,
+                                        err$unused, err$class),
                           warn_args = list(section_id = -50),
                           col_no = 12)
 })

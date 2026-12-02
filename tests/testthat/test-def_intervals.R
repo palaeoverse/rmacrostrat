@@ -8,6 +8,7 @@ test_that("def_intervals works", {
                                            timeage = 70,
                                            # wrong type
                                            timescale = 1),
+                          fail_msgs = c(err$unused, err$class),
                           warn_args = list(timescale = "test"),
                           col_no = 8, check_null = TRUE)
 })

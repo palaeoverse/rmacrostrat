@@ -6,6 +6,7 @@ test_that("def_strat_name_concepts works", {
                                            strat_concept_group = 70,
                                            # wrong type
                                            strat_concept_id = "test"),
+                          fail_msgs = c(err$unused, err$class),
                           warn_args = list(strat_concept_id = -604),
                           col_no = 12, check_null = TRUE)
 })

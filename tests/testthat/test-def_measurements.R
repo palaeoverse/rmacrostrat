@@ -6,6 +6,7 @@ test_that("def_measurements works", {
                                            measure_group = 70,
                                            # wrong type
                                            measure_id = "test"),
+                          fail_msgs = c(err$unused, err$class),
                           warn_args = list(measurement_class = "test"),
                           col_no = 5, check_null = TRUE)
 })

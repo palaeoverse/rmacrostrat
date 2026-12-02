@@ -16,6 +16,10 @@ test_that("get_units works", {
                                            lithology_set = "sedimentary",
                                            # wrong type
                                            column_id = "test"),
+                          fail_msgs = c(err$lng_needed, err$lat_needed,
+                                        err$age_both, err$lng_range,
+                                        err$lat_range, err$age_order,
+                                        err$unused, err$class),
                           warn_args = list(column_id = -10),
                           col_no = 42)
   rmacrostrat_test_checks(fn = get_units,
@@ -35,6 +39,10 @@ test_that("get_units works", {
                                            lithology_set = "sedimentary",
                                            # wrong type
                                            column_id = "test"),
+                          fail_msgs = c(err$lng_needed, err$lat_needed,
+                                        err$age_both, err$lng_range,
+                                        err$lat_range, err$age_order,
+                                        err$unused, err$class),
                           warn_args = list(column_id = -10),
                           col_no = 43)
 })

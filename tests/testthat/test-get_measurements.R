@@ -9,6 +9,7 @@ test_that("get_measurements works", {
                                            measurement_group = "sedimentary",
                                            # wrong type
                                            measure_id = "test"),
+                          fail_msgs = c(err$unused, err$class),
                           warn_args = list(measure_id = -10),
                           col_no = 27)
   rmacrostrat_test_checks(fn = get_measurements,
@@ -21,6 +22,7 @@ test_that("get_measurements works", {
                             measurement_group = "sedimentary",
                             # wrong type
                             measure_id = "test"),
+                          fail_msgs = c(err$unused, err$class),
                           warn_args = list(measure_id = -10),
                           col_no = 28)
 })

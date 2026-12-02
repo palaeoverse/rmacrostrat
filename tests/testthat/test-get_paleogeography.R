@@ -7,5 +7,7 @@ test_that("get_paleogeography works", {
                                            # wrong type
                                            age = "test",
                                            list()),
+                          fail_msgs = c(err$unused, err$class,
+                                        "`age` or `interval_name` must be"),
                           col_no = 2)
 })
