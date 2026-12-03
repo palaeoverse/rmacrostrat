@@ -3,12 +3,17 @@ test_that("get_tiles works", {
   expect_length(ex1, 2)
   expect_s3_class(ex1$units, "sf")
   expect_s3_class(ex1$lines, "sf")
+  expect_true(all(c("lith_class1", "lith_type1") %in% names(ex1$units)))
+  expect_true("oriented" %in% names(ex1$lines))
 
   invisible(capture.output(ex2 <- get_tiles(zoom = 1, combined = FALSE)))
   expect_length(ex2, 4)
   expect_length(ex2[[1]], 2)
   expect_s3_class(ex2[[1]]$units, "sf")
   expect_s3_class(ex2[[1]]$lines, "sf")
+
+  invisible(capture.output(ex3 <- get_tiles(zoom = 2, x = 0:1, y = 1)))
+  expect_setequal(unique(ex3$units$tile), c("0/1", "1/1"))
 
   expect_error(get_tiles(zoom = NULL))
   suppressMessages(expect_error(get_tiles(zoom = "small")))
@@ -19,4 +24,6 @@ test_that("get_tiles works", {
   suppressMessages(expect_error(get_tiles(combined = "yes")))
   expect_error(get_tiles(zoom = 2, x = 5))
   expect_error(get_tiles(zoom = 2, y = 5))
+  expect_error(get_tiles(zoom = 2, x = c(0, 5)))
+  expect_error(get_tiles(zoom = 2, y = c(-1, 0)))
 })
