@@ -28,7 +28,7 @@ tile.}
 A \code{list} of length two containing the following elements:
 \itemize{
 \item \code{lines}: An \code{sf} object containing the geologic line
-features such as faults, anticlines, and moraines. It includes 8
+features such as faults, anticlines, and moraines. It includes 9
 variables:
 \itemize{
 \item \code{tile}: An identifier of the form "x/y" for the tile that
@@ -42,15 +42,17 @@ sources (see \code{\link[=def_sources]{def_sources()}}).
 commonly available.
 \item \code{type}: A normalized line type (fault, fold, anticline,
 etc).
+\item \code{oriented}: Whether the linework of the original map source
+has a consistent orientation.
 \item \code{geometry}: The line features as \code{sf} objects.
 }
 \item \code{units}: An \code{sf} object containing the geologic map
-polygons. It includes 24 variables:
+polygons. It includes 40 variables:
 \itemize{
 \item \code{tile}: An identifier of the form "x/y" for the tile that
 contains the polygon. Not included if \code{combined = FALSE}.
 \item \code{map_id}: The unique identifier for a polygon (see
-[get_map_outcrop[]).
+\code{\link[=get_map_outcrop]{get_map_outcrop()}}).
 \item \code{source_id}: An integer that corresponds to the original map
 sources (see \code{\link[=def_sources]{def_sources()}}).
 \item \code{legend_id}: An integer that corresponds to the
@@ -62,6 +64,12 @@ to the unit based on linked resources.
 assign to the unit based on linked resources.
 \item \code{color}: A hex code associated with the best containing time
 interval for the map unit.
+\item \code{lith_class1}, \code{lith_class2}, \code{lith_class3}: Up
+to three lithology classes (e.g., sedimentary, igneous) of the map
+unit, or \code{NA} if unavailable (see \code{\link[=def_lithologies]{def_lithologies()}}).
+\item \code{lith_type1}, ..., \code{lith_type13}: Up to thirteen
+lithology types (e.g., siliciclastic, volcanic) of the map unit, or
+\code{NA} if unavailable (see \code{\link[=def_lithologies]{def_lithologies()}}).
 \item \code{name}: The name of the polygon. Usually either a
 stratigraphic name or lithological description.
 \item \code{age}: The age indicated by the map author.
