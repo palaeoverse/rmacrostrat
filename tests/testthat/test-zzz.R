@@ -20,7 +20,8 @@ test_that("zzz works", {
                         format = "csv")
   expect_true(is(res3, "data.frame"))
   expect_true(nrow(res3) > 1)
-  expect_equal(ncol(res1), ncol(res3))
+  # JSON can include nested columns (e.g. refs_expanded) that CSV omits
+  expect_true(all(names(res3) %in% names(res1)))
   expect_equal(nrow(res1), nrow(res3))
 
   res4 <- GET_macrostrat("columns", query = list(interval_name = "Permian"),
@@ -31,9 +32,9 @@ test_that("zzz works", {
 
   # errors and warnings
   expect_error(GET_macrostrat("get_columns"))
-  expect_error(GET_macrostrat("columns", query = list(interval_id = "Permian")))
-  expect_error(GET_macrostrat("columns", query = list(interval_id = "Permian"),
+  expect_error(GET_macrostrat("columns", query = list(int_id = "Permian")))
+  expect_error(GET_macrostrat("columns", query = list(int_id = "Permian"),
                               format = "csv"))
-  expect_error(GET_macrostrat("columns", query = list(interval_id = "Permian"),
+  expect_error(GET_macrostrat("columns", query = list(int_id = "Permian"),
                               format = "geojson_bare"))
 })

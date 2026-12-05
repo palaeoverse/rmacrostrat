@@ -18,5 +18,5 @@ test_that("get_columns works", {
                                            # wrong type
                                            column_id = "test"),
                           warn_args = list(lithology_class = "sedigneous"),
-                          col_no = 24, check_sf = TRUE)
+                          col_no = 27, check_sf = TRUE)
 })

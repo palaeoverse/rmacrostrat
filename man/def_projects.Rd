@@ -15,12 +15,19 @@ A \code{data.frame} containing:
 \itemize{
 \item \code{project_id}: The unique identification number of the
 Macrostrat project.
+\item \code{slug}: A short, URL-friendly identifier for the Macrostrat
+project (e.g., "north-america").
 \item \code{project}: The name of the Macrostrat project.
 \item \code{descrip}: Description of the Macrostrat project.
 \item \code{timescale_id}: The unique identification number of the
 timescale used in the Macrostrat project.
+\item \code{members}: For composite projects, a \code{data.frame} of the
+member projects (\code{id}, \code{name}, and \code{slug}); otherwise
+\code{NULL}.
 \item \code{t_cols}: The total number of Macrostrat columns associated
 with the project.
+\item \code{active_cols}: The total number of active Macrostrat columns
+associated with the project.
 \item \code{in_process_cols}: The total number of in-progress Macrostrat
 columns associated with the project.
 \item \code{obsolete_cols}: The total number of obsolete Macrostrat

@@ -95,8 +95,14 @@
 #'   \item \code{project_id}: The unique identification number for project.
 #'     Corresponds to general geographic region.
 #'   \item \code{col_type}: The type of column.
+#'   \item \code{status_code}: The status of the column (e.g., "active").
 #'   \item \code{refs}: The unique identification number(s) for the reference(s)
 #'     associated with the column.
+#'   \item \code{project_name}: The name of the project (see
+#'     [def_projects()]).
+#'   \item \code{refs_expanded}: A \code{data.frame} giving full details of
+#'     the reference(s) in \code{refs}, including \code{ref_id},
+#'     \code{citation}, \code{doi}, and \code{url}.
 #'   \item \code{max_thick}: The maximum unit thickness in meters.
 #'   \item \code{max_min_thick}: The maximum possible minimum thickness in
 #'     meters.
