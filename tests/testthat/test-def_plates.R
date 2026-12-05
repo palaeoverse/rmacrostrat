@@ -22,9 +22,17 @@ test_that("def_plates works around plate_id API bug", {
                                             def_plates(plate_id = -604)),
                  "No results", fixed = TRUE)
   expect_length(dat, 0)
+  # Any server error triggers the workaround
+  dat <- with_mock_responses(list(fake_response(502, ""),
+                                  fake_response(200, plates)),
+                             def_plates(plate_id = 604))
+  expect_equal(dat$name, "B")
+  # Errors are still raised if Macrostrat is unavailable
+  expect_error(with_mock_response(503, "", def_plates(plate_id = 604)),
+               class = "rmacrostrat_http_error", regexp = "HTTP 503")
   # Other errors are not affected
-  expect_error(with_mock_response(502, "", def_plates(plate_id = 604)),
-               class = "rmacrostrat_http_error", regexp = "HTTP 502")
+  expect_error(with_mock_response(404, "", def_plates(plate_id = 604)),
+               class = "rmacrostrat_http_error", regexp = "HTTP 404")
   expect_error(with_mock_response(500, plate_error, def_plates()),
                class = "rmacrostrat_http_error", regexp = "HTTP 500")
 })

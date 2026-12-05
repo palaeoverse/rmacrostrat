@@ -27,10 +27,19 @@ test_that("def_measurements works around measurement_class API bug", {
                                                                "test")),
                  "No results", fixed = TRUE)
   expect_length(dat, 0)
-  # Other errors are not affected
-  expect_error(with_mock_response(500, "",
+  # Any server error triggers the workaround
+  dat <- with_mock_responses(list(fake_response(500, ""),
+                                  fake_response(200, defs)),
+                             def_measurements(measurement_class = "geophysics"))
+  expect_equal(dat$measure_id, 2)
+  # Errors are still raised if Macrostrat is unavailable
+  expect_error(with_mock_response(503, "",
                                   def_measurements(measurement_class = "a")),
-               class = "rmacrostrat_http_error", regexp = "HTTP 500")
+               class = "rmacrostrat_http_error", regexp = "HTTP 503")
+  # Other errors are not affected
+  expect_error(with_mock_response(404, "",
+                                  def_measurements(measurement_class = "a")),
+               class = "rmacrostrat_http_error", regexp = "HTTP 404")
   expect_error(with_mock_response(502, "", def_measurements()),
                class = "rmacrostrat_http_error", regexp = "HTTP 502")
 })

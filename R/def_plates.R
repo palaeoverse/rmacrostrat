@@ -38,9 +38,10 @@ def_plates <- function(plate_id = NULL) {
   dat <- tryCatch(
     GET_macrostrat(endpoint = "defs/plates/", query = args, format = "json"),
     rmacrostrat_http_error = function(e) {
-      # Workaround: Macrostrat returns HTTP 500 when filtering by plate_id
-      # (UW-Macrostrat/macrostrat#455), so filter all plates locally instead
-      if (is.null(plate_id) || !isTRUE(e$status == 500)) stop(e)
+      # Workaround: Macrostrat returns a server error (usually HTTP 500) when
+      # filtering by plate_id (UW-Macrostrat/macrostrat#455), so filter all
+      # plates locally instead
+      if (is.null(plate_id) || !isTRUE(e$status >= 500)) stop(e)
       filter_results(GET_macrostrat(endpoint = "defs/plates/", format = "json"),
                      column = "plate_id", values = plate_id)
     }
