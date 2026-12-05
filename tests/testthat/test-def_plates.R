@@ -23,8 +23,9 @@ test_that("def_plates works around plate_id API bug", {
                  "No results", fixed = TRUE)
   expect_length(dat, 0)
   # Any server error triggers the workaround
-  dat <- with_mock_responses(list(fake_response(502, ""),
-                                  fake_response(200, plates)),
+  # (502 is retried twice first)
+  dat <- with_mock_responses(c(rep(list(fake_response(502, "")), 3),
+                               list(fake_response(200, plates))),
                              def_plates(plate_id = 604))
   expect_equal(dat$name, "B")
   # Errors are still raised if Macrostrat is unavailable

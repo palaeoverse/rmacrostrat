@@ -137,10 +137,12 @@ fake_response <- function(status, body, url = "https://macrostrat.org/api") {
 }
 
 # Evaluate code with every Macrostrat request returning a fake response
+# (retries happen without waiting)
 with_mock_response <- function(status, body, code) {
   with_mocked_bindings(code,
                        nslookup = function(...) "127.0.0.1",
                        GET = function(...) fake_response(status, body),
+                       retry_wait = function(...) NULL,
                        .package = "rmacrostrat")
 }
 
@@ -153,6 +155,7 @@ with_mock_responses <- function(responses, code) {
                          i <<- i + 1
                          responses[[i]]
                        },
+                       retry_wait = function(...) NULL,
                        .package = "rmacrostrat")
 }
 
