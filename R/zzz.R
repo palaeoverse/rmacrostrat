@@ -24,16 +24,22 @@ macrostrat_error <- function(message, class, ...) {
 
 #' Send a GET request to Macrostrat (internal)
 #'
-#' A wrapper around [httr::GET()] that applies a timeout and turns connection
-#' failures into informative errors.
+#' A wrapper around [httr::RETRY()] that applies a timeout, retries temporary
+#' failures, and turns connection failures into informative errors.
 #'
-#' @param ... Arguments passed to [httr::GET()].
+#' Each attempt times out after 60 seconds. Up to three attempts are made if
+#' Macrostrat returns HTTP 502, 503, or 504 (e.g. during a brief outage) or
+#' cannot be reached, with a short random wait between attempts.
+#'
+#' @param ... Arguments passed to [httr::RETRY()] (e.g. \code{url},
+#'   \code{path}, and \code{query}).
 #' @return An \code{httr} response object.
-#' @importFrom httr GET timeout
+#' @importFrom httr RETRY timeout
 #' @keywords internal
 request_macrostrat <- function(...) {
   tryCatch(
-    GET(..., timeout(300)),
+    RETRY("GET", ..., config = timeout(60), times = 3,
+          terminate_on = c(400:501, 505:599)),
     error = function(e) {
       macrostrat_error(
         paste0("Could not connect to Macrostrat (", conditionMessage(e),
