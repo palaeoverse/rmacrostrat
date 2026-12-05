@@ -45,17 +45,21 @@ def_measurements <- function(measure_id = NULL, measurement_type = NULL,
   ref <- list(measure_id = "integer", measurement_type = "character",
               measurement_class = "character")
   check_arguments(x = args, ref = ref)
-  # Workaround: Macrostrat fails for unrecognised measurement_class values,
-  # and is then briefly unavailable (UW-Macrostrat/macrostrat#457), so filter
-  # by class locally instead
-  query <- args
-  query$measurement_class <- NULL
   # Get request
-  dat <- GET_macrostrat(endpoint = "defs/measurements", query = query,
-                        format = "json")
-  if (!is.null(measurement_class)) {
-    dat <- filter_results(dat, column = "class", values = measurement_class)
-  }
+  dat <- tryCatch(
+    GET_macrostrat(endpoint = "defs/measurements", query = args,
+                   format = "json"),
+    rmacrostrat_http_error = function(e) {
+      # Workaround: Macrostrat returns a server error (usually HTTP 502) for
+      # unrecognised measurement_class values (UW-Macrostrat/macrostrat#457),
+      # so filter by class locally instead
+      if (is.null(measurement_class) || !isTRUE(e$status >= 500)) stop(e)
+      args$measurement_class <- NULL
+      filter_results(GET_macrostrat(endpoint = "defs/measurements",
+                                    query = args, format = "json"),
+                     column = "class", values = measurement_class)
+    }
+  )
   # Return data
   return(dat)
 }
