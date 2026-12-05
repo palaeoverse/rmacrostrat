@@ -51,7 +51,8 @@ def_measurements <- function(measure_id = NULL, measurement_type = NULL,
                    format = "json"),
     rmacrostrat_http_error = function(e) {
       # Workaround: Macrostrat returns HTTP 502 for unrecognised
-      # measurement_class values, so filter by class locally instead
+      # measurement_class values (UW-Macrostrat/macrostrat#457), so filter by
+      # class locally instead
       if (is.null(measurement_class) || !isTRUE(e$status == 502)) stop(e)
       args$measurement_class <- NULL
       filter_results(GET_macrostrat(endpoint = "defs/measurements",

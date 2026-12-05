@@ -15,6 +15,8 @@ numeric_coordinates(json)
 \description{
 Some Macrostrat endpoints (e.g. \code{/measurements}) return GeoJSON
 coordinates as strings, which is invalid GeoJSON. This is a workaround for
-that API bug, and can be removed once it is fixed.
+that API bug
+(\url{https://github.com/UW-Macrostrat/macrostrat/issues/458}),
+and can be removed once it is fixed.
 }
 \keyword{internal}

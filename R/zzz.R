@@ -112,7 +112,9 @@ unexpected_response <- function(problem) {
 #'
 #' Macrostrat returns HTTP 500 instead of no results when some filters (e.g.
 #' \code{econ_type} in [def_econs()]) are given a value it does not recognise.
-#' This is a workaround for that API bug, and can be removed once it is fixed.
+#' This is a workaround for that API bug
+#' (<https://github.com/UW-Macrostrat/macrostrat/issues/456>),
+#' and can be removed once it is fixed.
 #'
 #' @param e An "rmacrostrat_http_error" condition.
 #' @return \code{logical}.
@@ -130,7 +132,9 @@ is_unmatched_value_error <- function(e) {
 #'
 #' Some Macrostrat endpoints (e.g. \code{/measurements}) return GeoJSON
 #' coordinates as strings, which is invalid GeoJSON. This is a workaround for
-#' that API bug, and can be removed once it is fixed.
+#' that API bug
+#' (<https://github.com/UW-Macrostrat/macrostrat/issues/458>),
+#' and can be removed once it is fixed.
 #'
 #' @param json \code{character}. A GeoJSON string.
 #' @return \code{json}, with quoted numbers in \code{coordinates} unquoted.
@@ -249,6 +253,7 @@ GET_macrostrat <- function(endpoint, query = list(), format = "json",
     FALSE
   }, rmacrostrat_http_error = function(e) {
     # Workaround for unrecognised filter values returning HTTP 500
+    # (UW-Macrostrat/macrostrat#456)
     if (format == "csv" || !is_unmatched_value_error(e)) stop(e)
     TRUE
   })
@@ -305,6 +310,7 @@ GET_macrostrat <- function(endpoint, query = list(), format = "json",
       dat <- lst$features$properties
       dat$geometry <- tryCatch(geojson_sf(cont)$geometry, error = function(e) {
         # Workaround for coordinates returned as strings
+        # (UW-Macrostrat/macrostrat#458)
         tryCatch(geojson_sf(numeric_coordinates(cont))$geometry,
                  error = function(e2) {
                    unexpected_response(paste("invalid GeoJSON:",

@@ -15,6 +15,8 @@ is_unmatched_value_error(e)
 \description{
 Macrostrat returns HTTP 500 instead of no results when some filters (e.g.
 \code{econ_type} in \code{\link[=def_econs]{def_econs()}}) are given a value it does not recognise.
-This is a workaround for that API bug, and can be removed once it is fixed.
+This is a workaround for that API bug
+(\url{https://github.com/UW-Macrostrat/macrostrat/issues/456}),
+and can be removed once it is fixed.
 }
 \keyword{internal}
