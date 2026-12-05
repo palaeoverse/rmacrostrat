@@ -53,12 +53,12 @@ Bethany Allen
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
   # Get all mineral definitions
   ex1 <- def_minerals()
   # Get mineral definitions by type
   ex2 <- def_minerals(mineral_type = "element")
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Geologic features and attributes:

@@ -70,12 +70,12 @@ William Gearty
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 # Return a stratigraphic name concept based on a string
 ex1 <- def_strat_name_concepts(strat_concept_name = "Dakota")
 # Return a stratigraphic name concept based on an ID
 ex1 <- def_strat_name_concepts(strat_concept_id = 8212)
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Stratigraphic names:

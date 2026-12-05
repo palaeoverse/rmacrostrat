@@ -42,12 +42,12 @@ Bethany Allen
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 # Return all references
 ex1 <- def_references()
 # Return a subset of references
 ex2 <- def_references(ref_id = c(1, 2, 3))
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Macrostrat database metadata:

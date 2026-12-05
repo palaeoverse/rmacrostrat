@@ -36,13 +36,11 @@
 #' @section Reviewer(s):
 #'  Bethany Allen
 #'
-#' @examples
-#' \donttest{
+#' @examplesIf interactive()
 #'   # Get all mineral definitions
 #'   ex1 <- def_minerals()
 #'   # Get mineral definitions by type
 #'   ex2 <- def_minerals(mineral_type = "element")
-#' }
 #' @export
 #' @family defs_feat
 def_minerals <- function(mineral = NULL, mineral_type = NULL, element = NULL) {

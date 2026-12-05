@@ -1,6 +1,7 @@
 # rmacrostrat (development version)
 
 * Added get_tiles to retrieve vectorized map tile data from the [Macrostrat tile server](https://tiles.macrostrat.org/)
+* Examples that query the Macrostrat API now only run in interactive sessions (`@examplesIf interactive()`), so CRAN checks no longer fail when the API is unavailable or has changed
 
 # rmacrostrat 1.0.0
 

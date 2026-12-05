@@ -52,13 +52,11 @@
 #' appearing in multiple reference maps or at multiple lithostratigraphic
 #' ranks.
 #'
-#' @examples
-#' \donttest{
+#' @examplesIf interactive()
 #' # Return a stratigraphic name concept based on a string
 #' ex1 <- def_strat_name_concepts(strat_concept_name = "Dakota")
 #' # Return a stratigraphic name concept based on an ID
 #' ex1 <- def_strat_name_concepts(strat_concept_id = 8212)
-#' }
 #' @export
 #' @family defs_strat
 def_strat_name_concepts <- function(strat_concept_name = NULL,

@@ -20,11 +20,9 @@
 #'  Lewis A. Jones
 #' @section Reviewer(s):
 #'  Christopher D. Dean
-#' @examples
-#' \donttest{
+#' @examplesIf interactive()
 #'  # Retrieve all timescale definitions
 #'  ex1 <- def_timescales()
-#' }
 #' @export
 #' @family defs_time
 def_timescales <- function() {

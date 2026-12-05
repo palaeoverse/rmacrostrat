@@ -48,12 +48,12 @@ William Gearty
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 # Return all economic resource definitions
 econ_inf <- def_econs()
 # Return only definitions for hydrocarbon resources
 econ_inf <- def_econs(econ_type = "hydrocarbon")
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Geologic features and attributes:
