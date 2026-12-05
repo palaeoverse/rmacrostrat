@@ -5,6 +5,7 @@ test_that("def_minerals works", {
                                            mineral_group = 70,
                                            # wrong type
                                            mineral_type = 1),
+                          fail_msgs = c(err$unused, err$class),
                           warn_args = list(mineral_type = "test"),
                           col_no = 11, check_null = TRUE)
 })

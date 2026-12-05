@@ -5,6 +5,7 @@ test_that("def_lithology_att works", {
                                            att_group = 70,
                                            # wrong type
                                            att_type = 1),
+                          fail_msgs = c(err$unused, err$class),
                           warn_args = list(att_type = "test"),
                           col_no = 4, check_null = TRUE)
 })

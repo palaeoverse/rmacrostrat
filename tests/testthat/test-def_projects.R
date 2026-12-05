@@ -5,6 +5,7 @@ test_that("def_projects works", {
                                            project_group = 70,
                                            # wrong type
                                            project_id = "test"),
+                          fail_msgs = c(err$unused, err$class),
                           warn_args = list(project_id = -604),
                           col_no = 9, check_null = TRUE)
 })

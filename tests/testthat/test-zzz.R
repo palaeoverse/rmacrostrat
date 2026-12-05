@@ -30,12 +30,14 @@ test_that("zzz works", {
   expect_true(nrow(res4) > 1)
 
   # errors and warnings
-  expect_error(GET_macrostrat("get_columns"))
-  expect_error(GET_macrostrat("columns", query = list(interval_id = "Permian")))
-  expect_error(GET_macrostrat("columns", query = list(interval_id = "Permian"),
-                              format = "csv"))
-  expect_error(GET_macrostrat("columns", query = list(interval_id = "Permian"),
-                              format = "geojson_bare"))
+  expect_error(GET_macrostrat("get_columns"),
+               class = "rmacrostrat_http_error", regexp = "HTTP 404")
+  for (fmt in c("json", "csv", "geojson_bare")) {
+    expect_error(GET_macrostrat("columns", query = list(int_id = "Permian"),
+                                format = fmt),
+                 class = "rmacrostrat_http_error",
+                 regexp = "invalid input syntax for type integer")
+  }
 })
 
 test_that("GET_macrostrat errors are informative", {

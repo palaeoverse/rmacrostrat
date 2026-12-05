@@ -5,6 +5,7 @@ test_that("def_grain_sizes works", {
                                            grain_system = "Gravel",
                                            # wrong type
                                            grain_group = 1),
+                          fail_msgs = c(err$unused, err$class),
                           warn_args = list(grain_group = "test"),
                           col_no = 8, check_null = TRUE)
 })

@@ -6,6 +6,7 @@ test_that("def_structures works", {
                                            structure_group = 70,
                                            # wrong type
                                            structure_id = "test"),
+                          fail_msgs = c(err$unused, err$class),
                           warn_args = list(structure_id = -604),
                           col_no = 5, check_null = TRUE)
 })
