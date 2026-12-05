@@ -10,3 +10,27 @@ test_that("def_measurements works", {
                           warn_args = list(measurement_class = "test"),
                           col_no = 5, check_null = TRUE)
 })
+
+test_that("def_measurements works around measurement_class API bug", {
+  defs <- paste0('{"success":{"v":2,"data":[',
+                 '{"measure_id":1,"name":"a","type":"x","class":"geochemical",',
+                 '"t_units":1},',
+                 '{"measure_id":2,"name":"b","type":"y","class":"geophysics",',
+                 '"t_units":1}]}}')
+  # Classes are filtered locally if filtering by measurement_class fails
+  responses <- list(fake_response(502, ""), fake_response(200, defs))
+  dat <- with_mock_responses(responses,
+                             def_measurements(measurement_class = "geophysics"))
+  expect_equal(dat$measure_id, 2)
+  expect_warning(dat <- with_mock_responses(responses,
+                                            def_measurements(measurement_class =
+                                                               "test")),
+                 "No results", fixed = TRUE)
+  expect_length(dat, 0)
+  # Other errors are not affected
+  expect_error(with_mock_response(500, "",
+                                  def_measurements(measurement_class = "a")),
+               class = "rmacrostrat_http_error", regexp = "HTTP 500")
+  expect_error(with_mock_response(502, "", def_measurements()),
+               class = "rmacrostrat_http_error", regexp = "HTTP 502")
+})

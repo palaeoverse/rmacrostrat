@@ -35,8 +35,16 @@ def_plates <- function(plate_id = NULL) {
   ref <- list(plate_id = "integer")
   check_arguments(x = args, ref = ref)
   # Get request
-  dat <- GET_macrostrat(endpoint = "defs/plates/",
-                        query = args, format = "json")
+  dat <- tryCatch(
+    GET_macrostrat(endpoint = "defs/plates/", query = args, format = "json"),
+    rmacrostrat_http_error = function(e) {
+      # Workaround: Macrostrat returns HTTP 500 when filtering by plate_id
+      # (UW-Macrostrat/macrostrat#455), so filter all plates locally instead
+      if (is.null(plate_id) || !isTRUE(e$status == 500)) stop(e)
+      filter_results(GET_macrostrat(endpoint = "defs/plates/", format = "json"),
+                     column = "plate_id", values = plate_id)
+    }
+  )
   # Return data
   return(dat)
 }
