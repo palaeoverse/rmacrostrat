@@ -140,14 +140,28 @@ test_that("GET_macrostrat works around API bugs", {
 })
 
 test_that("request_macrostrat retries temporary server errors", {
-  args <- NULL
-  with_mocked_bindings(request_macrostrat(url = root(), path = "api"),
-                       RETRY = function(...) args <<- list(...),
-                       .package = "rmacrostrat")
-  expect_equal(args[[1]], "GET")
-  expect_equal(args$config$options$timeout_ms, 60000)
-  expect_equal(args$times, 3)
-  # Only 502, 503, and 504 are retried
-  expect_false(any(502:504 %in% args$terminate_on))
-  expect_true(all(c(400:501, 505:599) %in% args$terminate_on))
+  # Succeeds after a temporary error
+  res <- with_mock_retries(c(502, 200), GET_macrostrat("columns"))
+  expect_equal(nrow(res$value), 1)
+  expect_equal(res$requests, 2)
+  expect_equal(res$timeout_ms, 60000)
+  # Gives up after three attempts
+  for (status in 502:504) {
+    res <- with_mock_retries(status, GET_macrostrat("columns"))
+    expect_s3_class(res$value, "rmacrostrat_http_error")
+    expect_match(conditionMessage(res$value), paste("HTTP", status))
+    expect_equal(res$requests, 3)
+  }
+  # Connection failures are also retried
+  res <- with_mock_retries(NA, GET_macrostrat("columns"))
+  expect_s3_class(res$value, "rmacrostrat_connection_error")
+  expect_equal(res$requests, 3)
+  # Other errors and successful requests are not retried
+  for (status in c(404, 500)) {
+    res <- with_mock_retries(status, GET_macrostrat("columns"))
+    expect_s3_class(res$value, "rmacrostrat_http_error")
+    expect_equal(res$requests, 1)
+  }
+  res <- with_mock_retries(200, GET_macrostrat("columns"))
+  expect_equal(res$requests, 1)
 })

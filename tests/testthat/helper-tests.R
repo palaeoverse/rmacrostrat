@@ -156,6 +156,36 @@ with_mock_responses <- function(responses, code) {
                        .package = "rmacrostrat")
 }
 
+# Evaluate code with each request made by httr::RETRY() returning a fake
+# response with the next of `statuses` (NA for a connection failure), without
+# waiting between attempts. Returns the result (or error), the number of
+# requests made, and the timeout used.
+with_mock_retries <- function(statuses, code,
+                              body = '{"success":{"v":2,"data":[{"a":1}]}}') {
+  requests <- 0
+  timeout_ms <- NULL
+  value <- tryCatch(
+    with_mocked_bindings(
+      with_mocked_bindings(
+        code,
+        request_perform = function(req, handle, refresh = TRUE) {
+          requests <<- requests + 1
+          timeout_ms <<- req$options$timeout_ms
+          status <- statuses[min(requests, length(statuses))]
+          if (is.na(status)) stop("Couldn't connect to server")
+          fake_response(status, if (status == 200) body else "")
+        },
+        backoff_full_jitter = function(...) NULL,
+        .package = "httr"
+      ),
+      nslookup = function(...) "127.0.0.1",
+      .package = "rmacrostrat"
+    ),
+    error = function(e) e
+  )
+  list(value = value, requests = requests, timeout_ms = timeout_ms)
+}
+
 # Common argument-validation error messages, for fail_msgs
 err <- list(
   unused = "unused argument",
