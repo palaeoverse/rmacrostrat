@@ -4,16 +4,20 @@
 \alias{request_macrostrat}
 \title{Send a GET request to Macrostrat (internal)}
 \usage{
-request_macrostrat(...)
+request_macrostrat(..., times = 3)
 }
 \arguments{
 \item{...}{Arguments passed to \code{\link[httr:GET]{httr::GET()}}.}
+
+\item{times}{\code{integer}. The maximum number of attempts. Requests are
+retried if Macrostrat returns HTTP 502, 503, or 504 (e.g. during a brief
+outage), waiting 1 second and then 2 seconds between attempts.}
 }
 \value{
 An \code{httr} response object.
 }
 \description{
-A wrapper around \code{\link[httr:GET]{httr::GET()}} that applies a timeout and turns connection
-failures into informative errors.
+A wrapper around \code{\link[httr:GET]{httr::GET()}} that applies a timeout, retries temporary
+server errors, and turns connection failures into informative errors.
 }
 \keyword{internal}
