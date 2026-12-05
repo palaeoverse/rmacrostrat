@@ -11,7 +11,8 @@ check_response(res)
 }
 \value{
 \code{res} (invisibly) if the request was successful; otherwise an
-error of class "rmacrostrat_http_error".
+error of class "rmacrostrat_http_error", which stores the HTTP
+\code{status} and the API's \code{api_error} (if any).
 }
 \description{
 Check a Macrostrat response for HTTP errors (internal)

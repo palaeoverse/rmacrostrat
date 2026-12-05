@@ -84,11 +84,10 @@ test_that("GET_macrostrat errors are informative", {
   expect_error(with_mock_response(200, '{"success":{"v":2}}',
                                   GET_macrostrat("columns")),
                class = "rmacrostrat_response_error", regexp = "no data found")
-  # e.g. coordinates as strings
   bad_geojson <- paste0('{"type":"FeatureCollection","features":[',
                         '{"type":"Feature","properties":{"id":1},',
                         '"geometry":{"type":"Point",',
-                        '"coordinates":["-83.7","35.6"]}}]}')
+                        '"coordinates":["a","b"]}}]}')
   expect_error(with_mock_response(200, bad_geojson,
                                   GET_macrostrat("columns",
                                                  format = "geojson")),
@@ -102,4 +101,40 @@ test_that("GET_macrostrat errors are informative", {
   expect_warning(with_mock_response(200, '{"success":{"v":2,"data":[]}}',
                                     GET_macrostrat("columns")),
                  "No results")
+})
+
+test_that("GET_macrostrat works around API bugs", {
+  # Unrecognised filter values return HTTP 500 instead of no results
+  enum_error <- paste0('{"error":{"message":{"code":"22P02",',
+                       '"routine":"enum_in"}}}')
+  expect_warning(dat <- with_mock_response(500, enum_error,
+                                           GET_macrostrat("defs/econs")),
+                 "did not recognise", fixed = TRUE)
+  expect_length(dat, 0)
+  enum_msg <- '{"error":{"message":"invalid input value for enum x: \\"y\\""}}'
+  expect_warning(dat <- with_mock_response(500, enum_msg,
+                                           GET_macrostrat("columns",
+                                                          format = "geojson")),
+                 "did not recognise", fixed = TRUE)
+  expect_true(is(dat, "sf"))
+  expect_equal(nrow(dat), 0)
+  # Other server errors are not affected
+  expect_error(with_mock_response(500, enum_error,
+                                  GET_macrostrat("defs/econs", format = "csv")),
+               class = "rmacrostrat_http_error")
+  int_error <- '{"error":{"message":"invalid input syntax for type integer"}}'
+  expect_error(with_mock_response(500, int_error, GET_macrostrat("columns")),
+               class = "rmacrostrat_http_error")
+  expect_error(with_mock_response(502, enum_error,
+                                  GET_macrostrat("defs/econs")),
+               class = "rmacrostrat_http_error")
+  # GeoJSON coordinates returned as strings
+  str_geojson <- paste0('{"type":"FeatureCollection","features":[',
+                        '{"type":"Feature","properties":{"id":1},',
+                        '"geometry":{"type":"Point",',
+                        '"coordinates":["-83.7","3.5e1"]}}]}')
+  dat <- with_mock_response(200, str_geojson,
+                            GET_macrostrat("measurements", format = "geojson"))
+  expect_true(is(dat, "sf"))
+  expect_equal(unname(sf::st_coordinates(dat)[1, ]), c(-83.7, 35))
 })

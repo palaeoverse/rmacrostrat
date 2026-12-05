@@ -67,7 +67,8 @@ api_error_message <- function(lst) {
 #'
 #' @param res An \code{httr} response object.
 #' @return \code{res} (invisibly) if the request was successful; otherwise an
-#'   error of class "rmacrostrat_http_error".
+#'   error of class "rmacrostrat_http_error", which stores the HTTP
+#'   \code{status} and the API's \code{api_error} (if any).
 #' @importFrom httr content http_error status_code
 #' @importFrom jsonlite fromJSON
 #' @keywords internal
@@ -75,10 +76,9 @@ check_response <- function(res) {
   if (!http_error(res)) return(invisible(res))
   status <- status_code(res)
   # Use the API's own error message, if there is one
-  api_msg <- tryCatch(
-    api_error_message(fromJSON(content(res, as = "text", encoding = "UTF-8"))),
-    error = function(e) NULL
-  )
+  lst <- tryCatch(fromJSON(content(res, as = "text", encoding = "UTF-8")),
+                  error = function(e) NULL)
+  api_msg <- api_error_message(lst)
   detail <- if (is.null(api_msg)) "" else
     paste0(" Error message from the Macrostrat API: ", api_msg)
   if (status == 404) {
@@ -92,7 +92,8 @@ check_response <- function(res) {
                   "). Check your request.")
   }
   macrostrat_error(paste0(msg, detail), "rmacrostrat_http_error",
-                   status = status)
+                   status = status,
+                   api_error = if (is.list(lst)) lst$error else NULL)
 }
 
 #' Signal an unreadable Macrostrat response (internal)
@@ -105,6 +106,70 @@ unexpected_response <- function(problem) {
            "Macrostrat may be unavailable or the API may have changed."),
     "rmacrostrat_response_error"
   )
+}
+
+#' Is an error an unrecognised filter value? (internal)
+#'
+#' Macrostrat returns HTTP 500 instead of no results when some filters (e.g.
+#' \code{econ_type} in [def_econs()]) are given a value it does not recognise.
+#' This is a workaround for that API bug
+#' (<https://github.com/UW-Macrostrat/macrostrat/issues/456>),
+#' and can be removed once it is fixed.
+#'
+#' @param e An "rmacrostrat_http_error" condition.
+#' @return \code{logical}.
+#' @keywords internal
+is_unmatched_value_error <- function(e) {
+  msg <- e$api_error$message
+  isTRUE(e$status == 500) && (
+    (is.list(msg) && identical(msg$routine, "enum_in")) ||
+      (is.character(msg) &&
+         any(grepl("invalid input value for enum", msg, fixed = TRUE)))
+  )
+}
+
+#' Convert string coordinates in GeoJSON to numbers (internal)
+#'
+#' Some Macrostrat endpoints (e.g. \code{/measurements}) return GeoJSON
+#' coordinates as strings, which is invalid GeoJSON. This is a workaround for
+#' that API bug
+#' (<https://github.com/UW-Macrostrat/macrostrat/issues/458>),
+#' and can be removed once it is fixed.
+#'
+#' @param json \code{character}. A GeoJSON string.
+#' @return \code{json}, with quoted numbers in \code{coordinates} unquoted.
+#' @keywords internal
+numeric_coordinates <- function(json) {
+  m <- gregexpr('"coordinates"\\s*:\\s*\\[[^{}]*\\]', json, perl = TRUE)
+  regmatches(json, m) <- lapply(
+    regmatches(json, m), gsub,
+    pattern = '"(-?[0-9]+(?:\\.[0-9]+)?(?:[eE][-+]?[0-9]+)?)"',
+    replacement = "\\1", perl = TRUE
+  )
+  json
+}
+
+#' Filter results locally (internal)
+#'
+#' Used to work around Macrostrat API bugs that prevent filtering by some
+#' arguments.
+#'
+#' @param dat \code{data.frame}. Unfiltered results.
+#' @param column \code{character}. The column to filter by.
+#' @param values The values of \code{column} to keep.
+#' @return \code{dat} filtered to rows where \code{column} is in
+#'   \code{values}. As for [GET_macrostrat()], a warning is raised and an
+#'   empty \code{list} returned if there are no results.
+#' @keywords internal
+filter_results <- function(dat, column, values) {
+  if (!is.data.frame(dat)) return(dat)
+  dat <- dat[dat[[column]] %in% values, , drop = FALSE]
+  rownames(dat) <- NULL
+  if (nrow(dat) == 0) {
+    warning("No results returned for query.", call. = FALSE)
+    return(list())
+  }
+  dat
 }
 
 #' Get API version
@@ -183,9 +248,23 @@ GET_macrostrat <- function(endpoint, query = list(), format = "json",
   # Fetch data
   res <- request_macrostrat(url = root(), path = path, query = full_query)
   # Check for error
-  check_response(res)
-  # Extract content
-  cont <- content(res, as = "text", encoding = "UTF-8")
+  unmatched <- tryCatch({
+    check_response(res)
+    FALSE
+  }, rmacrostrat_http_error = function(e) {
+    # Workaround for unrecognised filter values returning HTTP 500
+    # (UW-Macrostrat/macrostrat#456)
+    if (format == "csv" || !is_unmatched_value_error(e)) stop(e)
+    TRUE
+  })
+  # Extract content (an empty result for unrecognised filter values)
+  cont <- if (!unmatched) {
+    content(res, as = "text", encoding = "UTF-8")
+  } else if (format == "json") {
+    '{"success":{"data":[]}}'
+  } else {
+    '{"type":"FeatureCollection","features":[]}'
+  }
   if (is.na(cont) || !nzchar(trimws(cont))) {
     unexpected_response("empty response")
   }
@@ -230,13 +309,22 @@ GET_macrostrat <- function(endpoint, query = list(), format = "json",
       }
       dat <- lst$features$properties
       dat$geometry <- tryCatch(geojson_sf(cont)$geometry, error = function(e) {
-        unexpected_response(paste("invalid GeoJSON:", conditionMessage(e)))
+        # Workaround for coordinates returned as strings
+        # (UW-Macrostrat/macrostrat#458)
+        tryCatch(geojson_sf(numeric_coordinates(cont))$geometry,
+                 error = function(e2) {
+                   unexpected_response(paste("invalid GeoJSON:",
+                                             conditionMessage(e)))
+                 })
       })
       dat <- st_sf(dat)
     }
   }
-  if ((is.list(dat) && length(dat) == 0) ||
-      (is.data.frame(dat) && nrow(dat) == 0)) {
+  if (unmatched) {
+    warning("No results returned for query. Macrostrat did not recognise ",
+            "one or more of the values supplied.", call. = FALSE)
+  } else if ((is.list(dat) && length(dat) == 0) ||
+             (is.data.frame(dat) && nrow(dat) == 0)) {
     warning("No results returned for query.", call. = FALSE)
   }
   # Return data
