@@ -49,7 +49,7 @@ test_that("GET_macrostrat errors are informative", {
   timeout_get <- function(...) stop("Timeout was reached")
   expect_error(with_mocked_bindings(GET_macrostrat("columns"),
                                     nslookup = function(...) "127.0.0.1",
-                                    GET = timeout_get,
+                                    RETRY = timeout_get,
                                     .package = "rmacrostrat"),
                class = "rmacrostrat_connection_error",
                regexp = "Timeout was reached")
@@ -140,42 +140,14 @@ test_that("GET_macrostrat works around API bugs", {
 })
 
 test_that("request_macrostrat retries temporary server errors", {
-  ok <- '{"success":{"v":2,"data":[{"a":1}]}}'
-  # Count requests and waits
-  n_get <- 0
-  waits <- list()
-  with_requests <- function(statuses, code) {
-    n_get <<- 0
-    waits <<- list()
-    with_mocked_bindings(code,
-                         nslookup = function(...) "127.0.0.1",
-                         GET = function(...) {
-                           n_get <<- n_get + 1
-                           status <- statuses[min(n_get, length(statuses))]
-                           fake_response(status, if (status == 200) ok else "")
-                         },
-                         retry_wait = function(attempt, status) {
-                           waits[[length(waits) + 1]] <<- c(attempt, status)
-                         },
-                         .package = "rmacrostrat")
-  }
-  # Succeeds after a temporary error
-  dat <- with_requests(c(502, 200), GET_macrostrat("columns"))
-  expect_equal(nrow(dat), 1)
-  expect_equal(n_get, 2)
-  expect_equal(waits, list(c(1, 502)))
-  # Gives up after three attempts
-  expect_error(with_requests(503, GET_macrostrat("columns")),
-               class = "rmacrostrat_http_error", regexp = "HTTP 503")
-  expect_equal(n_get, 3)
-  expect_equal(waits, list(c(1, 503), c(2, 503)))
-  # Other errors are not retried
-  for (status in c(404, 500)) {
-    expect_error(with_requests(status, GET_macrostrat("columns")),
-                 class = "rmacrostrat_http_error")
-    expect_equal(n_get, 1)
-  }
-  # Waits are reported
-  expect_message(retry_wait(1, 504), "HTTP 504. Retrying in 1 second...",
-                 fixed = TRUE)
+  args <- NULL
+  with_mocked_bindings(request_macrostrat(url = root(), path = "api"),
+                       RETRY = function(...) args <<- list(...),
+                       .package = "rmacrostrat")
+  expect_equal(args[[1]], "GET")
+  expect_equal(args$config$options$timeout_ms, 60000)
+  expect_equal(args$times, 3)
+  # Only 502, 503, and 504 are retried
+  expect_false(any(502:504 %in% args$terminate_on))
+  expect_true(all(c(400:501, 505:599) %in% args$terminate_on))
 })

@@ -24,45 +24,31 @@ macrostrat_error <- function(message, class, ...) {
 
 #' Send a GET request to Macrostrat (internal)
 #'
-#' A wrapper around [httr::GET()] that applies a timeout, retries temporary
-#' server errors, and turns connection failures into informative errors.
+#' A wrapper around [httr::RETRY()] that applies a timeout, retries temporary
+#' failures, and turns connection failures into informative errors.
 #'
-#' @param ... Arguments passed to [httr::GET()].
-#' @param times \code{integer}. The maximum number of attempts. Requests are
-#'   retried if Macrostrat returns HTTP 502, 503, or 504 (e.g. during a brief
-#'   outage), waiting 1 second and then 2 seconds between attempts.
+#' Each attempt times out after 60 seconds. Up to three attempts are made if
+#' Macrostrat returns HTTP 502, 503, or 504 (e.g. during a brief outage) or
+#' cannot be reached, with a short random wait between attempts.
+#'
+#' @param ... Arguments passed to [httr::RETRY()] (e.g. \code{url},
+#'   \code{path}, and \code{query}).
 #' @return An \code{httr} response object.
-#' @importFrom httr GET status_code timeout
+#' @importFrom httr RETRY timeout
 #' @keywords internal
-request_macrostrat <- function(..., times = 3) {
-  for (attempt in seq_len(times)) {
-    res <- tryCatch(
-      GET(..., timeout(300)),
-      error = function(e) {
-        macrostrat_error(
-          paste0("Could not connect to Macrostrat (", conditionMessage(e),
-                 "). Macrostrat may be unavailable or you may have no ",
-                 "internet connection."),
-          "rmacrostrat_connection_error"
-        )
-      }
-    )
-    status <- status_code(res)
-    if (!status %in% 502:504 || attempt == times) return(res)
-    retry_wait(attempt, status)
-  }
-}
-
-#' Wait before retrying a request (internal)
-#'
-#' @param attempt \code{integer}. The number of the failed attempt.
-#' @param status \code{integer}. The HTTP status of the failed attempt.
-#' @keywords internal
-retry_wait <- function(attempt, status) {
-  wait <- 2^(attempt - 1)
-  message("Macrostrat returned HTTP ", status, ". Retrying in ", wait,
-          " second", if (wait != 1) "s", "...")
-  Sys.sleep(wait)
+request_macrostrat <- function(...) {
+  tryCatch(
+    RETRY("GET", ..., config = timeout(60), times = 3,
+          terminate_on = c(400:501, 505:599)),
+    error = function(e) {
+      macrostrat_error(
+        paste0("Could not connect to Macrostrat (", conditionMessage(e),
+               "). Macrostrat may be unavailable or you may have no internet ",
+               "connection."),
+        "rmacrostrat_connection_error"
+      )
+    }
+  )
 }
 
 #' Extract an error message from a Macrostrat API response (internal)

@@ -18,9 +18,7 @@ test_that("def_measurements works around measurement_class API bug", {
                  '{"measure_id":2,"name":"b","type":"y","class":"geophysics",',
                  '"t_units":1}]}}')
   # Classes are filtered locally if filtering by measurement_class fails
-  # (502 is retried twice first)
-  responses <- c(rep(list(fake_response(502, "")), 3),
-                 list(fake_response(200, defs)))
+  responses <- list(fake_response(502, ""), fake_response(200, defs))
   dat <- with_mock_responses(responses,
                              def_measurements(measurement_class = "geophysics"))
   expect_equal(dat$measure_id, 2)
