@@ -47,10 +47,10 @@ Lewis A. Jones
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
  ex1 <- def_projects()
  ex2 <- def_projects(project_id = 4)
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Macrostrat database metadata:

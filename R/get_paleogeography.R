@@ -20,13 +20,11 @@
 #'   (2013). Towards community-driven paleogeographic reconstructions:
 #'   integrating open-access paleogeographic and paleobiology data with plate
 #'   tectonics. Biogeosciences, 10, 1529--1541. \doi{10.5194/bg-10-1529-2013}.
-#' @examples
-#' \donttest{
+#' @examplesIf interactive()
 #'  # Get paleogeographic map via age
 #'  ex1 <- get_paleogeography(age = 250)
 #'  # Get paleogeographic map via interval name
 #   ex2 <- get_paleogeography(interval_name = "Campanian")
-#' }
 #' @export
 #' @family paleogeo
 get_paleogeography <- function(age = NULL, interval_name = NULL) {
