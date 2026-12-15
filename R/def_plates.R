@@ -18,13 +18,11 @@
 #'   (2013). Towards community-driven paleogeographic reconstructions:
 #'   integrating open-access paleogeographic and paleobiology data with plate
 #'   tectonics. Biogeosciences, 10, 1529--1541. \doi{10.5194/bg-10-1529-2013}.
-#' @examples
-#' \donttest{
+#' @examplesIf interactive()
 #'  # Get all tectonic plates
 #'  ex1 <- def_plates()
 #'  # Get name of tectonic plate by ID
 #'  ex2 <- def_plates(plate_id = 604)
-#' }
 #' @export
 #' @family paleogeo
 def_plates <- function(plate_id = NULL) {

@@ -117,7 +117,7 @@ Bethany Allen
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 # Return a sample of stratigraphic names
 ex1 <- def_strat_names()
 # Return all stratigraphic names associated with a particular stratigraphic
@@ -125,7 +125,7 @@ ex1 <- def_strat_names()
 ex2 <- def_strat_names(strat_name = "Hell Creek")
 # Return all stratigraphic names that intersect with a chosen time interval
 ex3 <- def_strat_names(interval_name = "Campanian")
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Stratigraphic names:

@@ -33,11 +33,9 @@
 #' @section Reviewer(s):
 #' Lewis A. Jones
 #'
-#' @examples
-#' \donttest{
+#' @examplesIf interactive()
 #'  ex1 <- def_projects()
 #'  ex2 <- def_projects(project_id = 4)
-#' }
 #' @export
 #' @family meta
 def_projects <- function(project_id = NULL) {

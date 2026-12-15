@@ -30,13 +30,11 @@
 #' @section Reviewer(s):
 #'   William Gearty
 #'
-#' @examples
-#' \donttest{
+#' @examplesIf interactive()
 #' # Return all economic resource definitions
 #' econ_inf <- def_econs()
 #' # Return only definitions for hydrocarbon resources
 #' econ_inf <- def_econs(econ_type = "hydrocarbon")
-#' }
 #' @export
 #' @family defs_feat
 def_econs <- function(econ = NULL, econ_type = NULL, econ_class = NULL,
