@@ -285,12 +285,12 @@ William Gearty
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 # Get units with a specific stratigraphic name
 ex1 <- get_units(strat_name = "Hell Creek")
 # Get units at a specific geographic coordinate
 ex2 <- get_units(lng = -110.9, lat = 48.4)
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Macrostrat data entities:
