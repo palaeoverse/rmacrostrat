@@ -53,13 +53,11 @@
 #' @section Reviewer(s):
 #'  Lewis A. Jones
 #'
-#' @examples
-#' \donttest{
+#' @examplesIf interactive()
 #'   # Get mineral definitions
 #'   ex1 <- catalog(type = "minerals")
 #'   # Get grain size definitions
 #'   ex2 <- catalog(type = "grain_sizes")
-#' }
 #' @export
 #' @family defs
 catalog <- function(type = NULL) {

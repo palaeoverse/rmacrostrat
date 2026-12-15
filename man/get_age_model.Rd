@@ -64,12 +64,12 @@ Lewis A. Jones
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
  # Get age model for specific columns by ID
  ex1 <- get_age_model(column_id = c(503, 504))
  # Get age model for specific sections by ID
  ex2 <- get_age_model(section_id = c(65, 22))
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Macrostrat data entities:

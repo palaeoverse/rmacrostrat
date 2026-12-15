@@ -69,11 +69,11 @@ Lewis A. Jones
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
   # Get mineral definitions
   ex1 <- catalog(type = "minerals")
   # Get grain size definitions
   ex2 <- catalog(type = "grain_sizes")
-}
+\dontshow{\}) # examplesIf}
 }
 \concept{defs}
