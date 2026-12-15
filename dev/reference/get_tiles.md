@@ -48,7 +48,7 @@ get_tiles(zoom = 0, x = NULL, y = NULL, combined = TRUE)
 A `list` of length two containing the following elements:
 
 - `lines`: An `sf` object containing the geologic line features such as
-  faults, anticlines, and moraines. It includes 8 variables:
+  faults, anticlines, and moraines. It includes 9 variables:
 
   - `tile`: An identifier of the form "x/y" for the tile that contains
     the line feature. Not included if `combined = FALSE`.
@@ -68,16 +68,19 @@ A `list` of length two containing the following elements:
 
   - `type`: A normalized line type (fault, fold, anticline, etc).
 
+  - `oriented`: Whether the linework of the original map source has a
+    consistent orientation.
+
   - `geometry`: The line features as `sf` objects.
 
 - `units`: An `sf` object containing the geologic map polygons. It
-  includes 24 variables:
+  includes 40 variables:
 
   - `tile`: An identifier of the form "x/y" for the tile that contains
     the polygon. Not included if `combined = FALSE`.
 
   - `map_id`: The unique identifier for a polygon (see
-    [`get_map_outcrop()`](https://rmacrostrat.palaeoverse.org/dev/reference/get_map_outcrop.md).
+    [`get_map_outcrop()`](https://rmacrostrat.palaeoverse.org/dev/reference/get_map_outcrop.md)).
 
   - `source_id`: An integer that corresponds to the original map sources
     (see
@@ -95,6 +98,16 @@ A `list` of length two containing the following elements:
 
   - `color`: A hex code associated with the best containing time
     interval for the map unit.
+
+  - `lith_class1`, `lith_class2`, `lith_class3`: Up to three lithology
+    classes (e.g., sedimentary, igneous) of the map unit, or `NA` if
+    unavailable (see
+    [`def_lithologies()`](https://rmacrostrat.palaeoverse.org/dev/reference/def_lithologies.md)).
+
+  - `lith_type1`, ..., `lith_type13`: Up to thirteen lithology types
+    (e.g., siliciclastic, volcanic) of the map unit, or `NA` if
+    unavailable (see
+    [`def_lithologies()`](https://rmacrostrat.palaeoverse.org/dev/reference/def_lithologies.md)).
 
   - `name`: The name of the polygon. Usually either a stratigraphic name
     or lithological description.
@@ -166,6 +179,10 @@ the former of which is significantly faster for a large number of
 tiles). We have not implemented this here to reduce the number of
 package dependencies and to reduce the computational time of this
 function.
+
+If none of the requested tiles contain data for a layer (e.g., tiles
+that only cover ocean), that layer is returned as an empty `sf` object
+with only the `tile` and `geometry` columns, and a warning is given.
 
 ## Developer(s)
 

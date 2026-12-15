@@ -119,7 +119,7 @@ tile.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A <code>list</code> of length two containing the following elements:</p><ul><li><p><code>lines</code>: An <code>sf</code> object containing the geologic line
-features such as faults, anticlines, and moraines. It includes 8
+features such as faults, anticlines, and moraines. It includes 9
 variables:</p><ul><li><p><code>tile</code>: An identifier of the form "x/y" for the tile that
 contains the line feature. Not included if <code>combined = FALSE</code>.</p></li>
 <li><p><code>line_id</code>: The unique identifier for a line feature.</p></li>
@@ -131,13 +131,15 @@ sources (see <code><a href="def_sources.html">def_sources()</a></code>).</p></li
 commonly available.</p></li>
 <li><p><code>type</code>: A normalized line type (fault, fold, anticline,
 etc).</p></li>
+<li><p><code>oriented</code>: Whether the linework of the original map source
+has a consistent orientation.</p></li>
 <li><p><code>geometry</code>: The line features as <code>sf</code> objects.</p></li>
 </ul></li>
 <li><p><code>units</code>: An <code>sf</code> object containing the geologic map
-polygons. It includes 24 variables:</p><ul><li><p><code>tile</code>: An identifier of the form "x/y" for the tile that
+polygons. It includes 40 variables:</p><ul><li><p><code>tile</code>: An identifier of the form "x/y" for the tile that
 contains the polygon. Not included if <code>combined = FALSE</code>.</p></li>
 <li><p><code>map_id</code>: The unique identifier for a polygon (see
-<code><a href="get_map_outcrop.html">get_map_outcrop()</a></code>.</p></li>
+<code><a href="get_map_outcrop.html">get_map_outcrop()</a></code>).</p></li>
 <li><p><code>source_id</code>: An integer that corresponds to the original map
 sources (see <code><a href="def_sources.html">def_sources()</a></code>).</p></li>
 <li><p><code>legend_id</code>: An integer that corresponds to the
@@ -149,6 +151,12 @@ to the unit based on linked resources.</p></li>
 assign to the unit based on linked resources.</p></li>
 <li><p><code>color</code>: A hex code associated with the best containing time
 interval for the map unit.</p></li>
+<li><p><code>lith_class1</code>, <code>lith_class2</code>, <code>lith_class3</code>: Up
+to three lithology classes (e.g., sedimentary, igneous) of the map
+unit, or <code>NA</code> if unavailable (see <code><a href="def_lithologies.html">def_lithologies()</a></code>).</p></li>
+<li><p><code>lith_type1</code>, ..., <code>lith_type13</code>: Up to thirteen
+lithology types (e.g., siliciclastic, volcanic) of the map unit, or
+<code>NA</code> if unavailable (see <code><a href="def_lithologies.html">def_lithologies()</a></code>).</p></li>
 <li><p><code>name</code>: The name of the polygon. Usually either a
 stratigraphic name or lithological description.</p></li>
 <li><p><code>age</code>: The age indicated by the map author.</p></li>
@@ -193,6 +201,10 @@ function (either with a combination of <code><a href="https://dplyr.tidyverse.or
 which is significantly faster for a large number of tiles). We have not
 implemented this here to reduce the number of package dependencies and to
 reduce the computational time of this function.</p>
+<p>If none of the requested tiles contain data for a layer (e.g., tiles that
+only cover ocean), that layer is returned as an empty <code>sf</code> object
+with only the <code>tile</code> and <code>geometry</code> columns, and a warning is
+given.</p>
     </div>
     <div class="section level2">
     <h2 id="developer-s-">Developer(s)<a class="anchor" aria-label="anchor" href="#developer-s-"></a></h2>
