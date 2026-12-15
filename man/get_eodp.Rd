@@ -80,7 +80,7 @@ e2022GC010655. \doi{10.1029/2022GC010655}.
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 # Get data for specific cores
 cores <- get_eodp(column_id = c(5081, 5082))
 # Get data for all cores at a specific site
@@ -89,7 +89,7 @@ cores <- get_eodp(site = "U1351")
 cores <- get_eodp(leg = "317")
 # Get data for all cores for a specific program
 cores <- get_eodp(program = "IODP")
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 External data:

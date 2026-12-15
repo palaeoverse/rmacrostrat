@@ -78,11 +78,9 @@
 #' @details More information can be found for the inputs for this function
 #'   using the definition functions (beginning with \code{def_}).
 #'
-#' @examples
-#' \donttest{
+#' @examplesIf interactive()
 #' ex1 <- get_map_outcrop(lat = 43, lng = -89.3)
 #' ex2 <- get_map_outcrop(lat = 43, lng = -89.3, scale = "tiny")
-#' }
 #' @export
 #' @family maps
 get_map_outcrop <- function(map_id = NULL,

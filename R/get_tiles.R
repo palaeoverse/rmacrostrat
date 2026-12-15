@@ -29,6 +29,11 @@
 #'   implemented this here to reduce the number of package dependencies and to
 #'   reduce the computational time of this function.
 #'
+#'   If none of the requested tiles contain data for a layer (e.g., tiles that
+#'   only cover ocean), that layer is returned as an empty \code{sf} object
+#'   with only the \code{tile} and \code{geometry} columns, and a warning is
+#'   given.
+#'
 #' @param zoom \code{integer}. The zoom level of the tile(s) to retrieve. The
 #'   minimum zoom level is \code{0}.
 #' @param x \code{integer}. The x index/indices of the tile(s) to retrieve. If
@@ -45,7 +50,7 @@
 #' @return A \code{list} of length two containing the following elements:
 #' \itemize{
 #'   \item \code{lines}: An \code{sf} object containing the geologic line
-#'     features such as faults, anticlines, and moraines. It includes 8
+#'     features such as faults, anticlines, and moraines. It includes 9
 #'     variables:
 #'     \itemize{
 #'       \item \code{tile}: An identifier of the form "x/y" for the tile that
@@ -59,15 +64,17 @@
 #'         commonly available.
 #'       \item \code{type}: A normalized line type (fault, fold, anticline,
 #'         etc).
+#'       \item \code{oriented}: Whether the linework of the original map source
+#'         has a consistent orientation.
 #'       \item \code{geometry}: The line features as \code{sf} objects.
 #'     }
 #'   \item \code{units}: An \code{sf} object containing the geologic map
-#'     polygons. It includes 24 variables:
+#'     polygons. It includes 40 variables:
 #'     \itemize{
 #'       \item \code{tile}: An identifier of the form "x/y" for the tile that
 #'         contains the polygon. Not included if \code{combined = FALSE}.
 #'       \item \code{map_id}: The unique identifier for a polygon (see
-#'         [get_map_outcrop()].
+#'         [get_map_outcrop()]).
 #'       \item \code{source_id}: An integer that corresponds to the original map
 #'         sources (see [def_sources()]).
 #'       \item \code{legend_id}: An integer that corresponds to the
@@ -79,6 +86,12 @@
 #'         assign to the unit based on linked resources.
 #'       \item \code{color}: A hex code associated with the best containing time
 #'         interval for the map unit.
+#'       \item \code{lith_class1}, \code{lith_class2}, \code{lith_class3}: Up
+#'         to three lithology classes (e.g., sedimentary, igneous) of the map
+#'         unit, or \code{NA} if unavailable (see [def_lithologies()]).
+#'       \item \code{lith_type1}, ..., \code{lith_type13}: Up to thirteen
+#'         lithology types (e.g., siliciclastic, volcanic) of the map unit, or
+#'         \code{NA} if unavailable (see [def_lithologies()]).
 #'       \item \code{name}: The name of the polygon. Usually either a
 #'         stratigraphic name or lithological description.
 #'       \item \code{age}: The age indicated by the map author.
@@ -111,13 +124,11 @@
 #' @section Reviewer(s):
 #'  Lewis A. Jones
 #'
-#' @examples
-#' \donttest{
+#' @examplesIf interactive()
 #' # get single carto tile of the world
 #' ex1 <- get_tiles()
 #' # get specific tile at a higher zoom
 #' ex2 <- get_tiles(zoom = 6, x = 5, y = 5)
-#' }
 #' @export
 #' @importFrom protolite read_mvt_sf
 #' @importFrom httr content status_code
@@ -146,14 +157,14 @@ get_tiles <- function(zoom = 0, x = NULL, y = NULL, combined = TRUE) {
   if (is.null(x)) {
     x <- 0:(2 ^ zoom - 1)
   } else {
-    if ((x < 0 ) | (x > (2 ^ zoom - 1))) {
+    if (any(x < 0 | x > (2 ^ zoom - 1))) {
       stop("x must be between 0 and ", 2 ^ zoom - 1)
     }
   }
   if (is.null(y)) {
     y <- 0:(2 ^ zoom - 1)
   } else {
-    if ((y < 0 ) | (y > (2 ^ zoom - 1))) {
+    if (any(y < 0 | y > (2 ^ zoom - 1))) {
       stop("y must be between 0 and ", 2 ^ zoom - 1)
     }
   }
@@ -169,7 +180,7 @@ get_tiles <- function(zoom = 0, x = NULL, y = NULL, combined = TRUE) {
       # Download the tile and check if it exists
       url <- paste0(
         "https://tiles.macrostrat.org/", "carto", "/",
-        zoom, "/", i, "/", j, ".mvt"
+        zoom, "/", i, "/", j
       )
       res <- request_macrostrat(url = url)
       if (status_code(res) == 404) {
@@ -194,17 +205,33 @@ get_tiles <- function(zoom = 0, x = NULL, y = NULL, combined = TRUE) {
   # remove tiles without data
   tiles_filt <- Filter(length, tiles_list)
   # combine the tiles
-  tiles <- list()
   cat("Cleaning and combining tiles...\n")
-  lines <- lapply(tiles_filt, function(x) x$lines)
-  lines_filt <- Filter(Negate(is.null), lines)
-  tiles$lines <- st_rbindlist(lines_filt, use.names = TRUE, ignore.attr = TRUE,
-                              fill = TRUE, idcol = "tile")
-  units <- lapply(tiles_filt, function(x) x$units)
-  units_filt <- Filter(Negate(is.null), units)
-  tiles$units <- st_rbindlist(units_filt, use.names = TRUE, ignore.attr = TRUE,
-                              fill = TRUE, idcol = "tile")
+  tiles <- combine_tiles(tiles_filt)
   return(tiles)
+}
+
+#' @importFrom sf st_sf st_sfc
+#' @noRd
+combine_tiles <- function(tiles, layers = c("lines", "units")) {
+  combined <- lapply(layers, function(layer) {
+    layer_list <- Filter(Negate(is.null),
+                         lapply(tiles, function(x) x[[layer]]))
+    # return an empty sf object if no tile has data for this layer
+    if (length(layer_list) == 0) {
+      return(st_sf(tile = character(0), geometry = st_sfc(crs = 4326)))
+    }
+    st_rbindlist(layer_list, use.names = TRUE, ignore.attr = TRUE,
+                 fill = TRUE, idcol = "tile")
+  })
+  names(combined) <- layers
+  # warn about layers without data in any of the requested tiles
+  empty <- layers[vapply(combined, nrow, integer(1)) == 0]
+  if (length(empty) > 0) {
+    warning("No ", paste(empty, collapse = " or "),
+            " found in the requested tile(s); returning empty sf object(s)",
+            call. = FALSE)
+  }
+  combined
 }
 
 # nocov start

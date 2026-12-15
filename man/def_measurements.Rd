@@ -51,13 +51,13 @@ Christopher D. Dean
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 # Return all definitions
 ex1 <- def_measurements()
 # Return subsets of definitions
 ex2 <- def_measurements(measure_id = c(1, 2, 4))
 ex3 <- def_measurements(measurement_class = "geochemical")
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 External data:

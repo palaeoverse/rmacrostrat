@@ -49,11 +49,9 @@
 #' Ocean Drilling Data. Geochemistry, Geophysics, Geosystems, 24 (3)
 #' e2022GC010655. \doi{10.1029/2022GC010655}.
 #'
-#' @examples
-#' \donttest{
+#' @examplesIf interactive()
 #' # Return all core information for a specific site
 #' core_info <- def_drilling_sites(site = "U1547")
-#' }
 #' @export
 #' @family external
 def_drilling_sites <- function(program = NULL, exp = NULL, site = NULL,

@@ -44,11 +44,11 @@ tectonics. Biogeosciences, 10, 1529--1541. \doi{10.5194/bg-10-1529-2013}.
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
  # Get paleogeographic map via age
  ex1 <- get_paleogeography(age = 250)
  # Get paleogeographic map via interval name
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Paleogeography:

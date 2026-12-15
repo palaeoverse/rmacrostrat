@@ -222,12 +222,12 @@ Bethany Allen
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 # Get sections within a specified column
 ex1 <- get_sections(column_id = 10)
 # Get sections at a specific geographic coordinate
 ex2 <- get_sections(lng = -110.9, lat = 48.4)
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Macrostrat data entities:

@@ -104,8 +104,7 @@
 #' C. (2023). Paleobiology Database User Guide Version 1.0. *PaleoBios*,
 #' 40(11), pp. 1--56. \doi{10.5070/P9401160531}.
 #'
-#' @examples
-#' \donttest{
+#' @examplesIf interactive()
 #'  # Get fossils by Macrostrat column ID
 #'  ex1 <- get_fossils(column_id = 10)
 #'  # Get fossils by Macrostrat unit ID
@@ -114,7 +113,6 @@
 #'  ex3 <- get_fossils(lithology = "sandstone", age_top = 66, age_bottom = 73)
 #'  # Get fossils by environment type and age
 #'  ex4 <- get_fossils(environ_type = "fluvial", age =  253)
-#' }
 #' @export
 #' @family external
 get_fossils <- function(unit_id = NULL, column_id = NULL,
