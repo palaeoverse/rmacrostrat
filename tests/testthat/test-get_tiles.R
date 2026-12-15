@@ -15,6 +15,29 @@ test_that("get_tiles works", {
   invisible(capture.output(ex3 <- get_tiles(zoom = 2, x = 0:1, y = 1)))
   expect_setequal(unique(ex3$units$tile), c("0/1", "1/1"))
 
+  # tile with data and empty tile
+  expect_no_warning(
+    invisible(capture.output(ex4 <- get_tiles(zoom = 6, x = 3:4, y = 27)))
+  )
+  expect_equal(unique(ex4$units$tile), "3/27")
+  expect_equal(unique(ex4$lines$tile), "3/27")
+
+  # only empty tiles
+  expect_warning(
+    invisible(capture.output(ex5 <- get_tiles(zoom = 6, x = 2, y = 28))),
+    "No lines or units"
+  )
+  expect_s3_class(ex5$lines, "sf")
+  expect_s3_class(ex5$units, "sf")
+  expect_equal(nrow(ex5$lines), 0)
+  expect_equal(nrow(ex5$units), 0)
+
+  # layer missing from all tiles
+  units_only <- list("0/0" = list(units = ex2[[1]]$units[1:2, ]))
+  expect_warning(ex6 <- combine_tiles(units_only), "No lines found")
+  expect_equal(nrow(ex6$units), 2)
+  expect_equal(nrow(ex6$lines), 0)
+
   expect_error(get_tiles(zoom = NULL))
   suppressMessages(expect_error(get_tiles(zoom = "small")))
   expect_error(get_tiles(zoom = -1))

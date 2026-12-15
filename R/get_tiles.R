@@ -29,6 +29,11 @@
 #'   implemented this here to reduce the number of package dependencies and to
 #'   reduce the computational time of this function.
 #'
+#'   If none of the requested tiles contain data for a layer (e.g., tiles that
+#'   only cover ocean), that layer is returned as an empty \code{sf} object
+#'   with only the \code{tile} and \code{geometry} columns, and a warning is
+#'   given.
+#'
 #' @param zoom \code{integer}. The zoom level of the tile(s) to retrieve. The
 #'   minimum zoom level is \code{0}.
 #' @param x \code{integer}. The x index/indices of the tile(s) to retrieve. If
@@ -192,17 +197,33 @@ get_tiles <- function(zoom = 0, x = NULL, y = NULL, combined = TRUE) {
   # remove tiles without data
   tiles_filt <- Filter(length, tiles_list)
   # combine the tiles
-  tiles <- list()
   cat("Cleaning and combining tiles...\n")
-  lines <- lapply(tiles_filt, function(x) x$lines)
-  lines_filt <- Filter(Negate(is.null), lines)
-  tiles$lines <- st_rbindlist(lines_filt, use.names = TRUE, ignore.attr = TRUE,
-                              fill = TRUE, idcol = "tile")
-  units <- lapply(tiles_filt, function(x) x$units)
-  units_filt <- Filter(Negate(is.null), units)
-  tiles$units <- st_rbindlist(units_filt, use.names = TRUE, ignore.attr = TRUE,
-                              fill = TRUE, idcol = "tile")
+  tiles <- combine_tiles(tiles_filt)
   return(tiles)
+}
+
+#' @importFrom sf st_sf st_sfc
+#' @noRd
+combine_tiles <- function(tiles, layers = c("lines", "units")) {
+  combined <- lapply(layers, function(layer) {
+    layer_list <- Filter(Negate(is.null),
+                         lapply(tiles, function(x) x[[layer]]))
+    # return an empty sf object if no tile has data for this layer
+    if (length(layer_list) == 0) {
+      return(st_sf(tile = character(0), geometry = st_sfc(crs = 4326)))
+    }
+    st_rbindlist(layer_list, use.names = TRUE, ignore.attr = TRUE,
+                 fill = TRUE, idcol = "tile")
+  })
+  names(combined) <- layers
+  # warn about layers without data in any of the requested tiles
+  empty <- layers[vapply(combined, nrow, integer(1)) == 0]
+  if (length(empty) > 0) {
+    warning("No ", paste(empty, collapse = " or "),
+            " found in the requested tile(s); returning empty sf object(s)",
+            call. = FALSE)
+  }
+  combined
 }
 
 # nocov start

@@ -127,6 +127,11 @@ function (either with a combination of \code{\link[dplyr:group_by]{dplyr::group_
 which is significantly faster for a large number of tiles). We have not
 implemented this here to reduce the number of package dependencies and to
 reduce the computational time of this function.
+
+If none of the requested tiles contain data for a layer (e.g., tiles that
+only cover ocean), that layer is returned as an empty \code{sf} object
+with only the \code{tile} and \code{geometry} columns, and a warning is
+given.
 }
 \section{Developer(s)}{
 
