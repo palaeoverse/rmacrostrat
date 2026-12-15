@@ -96,15 +96,13 @@
 #'  Christopher D. Dean
 #' @details More information can be found about the inputs and outputs for this
 #'  function by using [def_measurements()].
-#' @examples
-#' \donttest{
+#' @examplesIf interactive()
 #' # Return measurements based on their specific IDs
 #' ex1 <- get_measurements(measure_id = c(353, 354))
 #' # Return measurements based on the ID of a specific measurement definition
 #' ex2 <- get_measurements(measurement_id = 42)
 #' # Return measurements for a specific measurement type
 #' ex3 <- get_measurements(measurement = "SiO2")
-#' }
 #' @export
 #' @family external
 get_measurements <- function(measure_id = NULL, measurement_id = NULL,

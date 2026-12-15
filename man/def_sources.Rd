@@ -75,7 +75,7 @@ Lewis A. Jones
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 # Get all sources
 ex1 <- def_sources()
 # Get subset of sources
@@ -86,7 +86,7 @@ library(sf)
 line <- st_linestring(x = matrix(c(-122.3438, 37,-89.3527, 43.0582),
                                  byrow = TRUE, ncol = 2))
 ex4 <- def_sources(shape = st_as_text(line), buffer = 100)
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Geologic maps:

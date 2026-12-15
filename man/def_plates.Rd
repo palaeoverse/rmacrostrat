@@ -39,12 +39,12 @@ tectonics. Biogeosciences, 10, 1529--1541. \doi{10.5194/bg-10-1529-2013}.
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
  # Get all tectonic plates
  ex1 <- def_plates()
  # Get name of tectonic plate by ID
  ex2 <- def_plates(plate_id = 604)
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Paleogeography:

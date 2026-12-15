@@ -109,10 +109,10 @@ Lewis A. Jones
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 ex1 <- get_map_outcrop(lat = 43, lng = -89.3)
 ex2 <- get_map_outcrop(lat = 43, lng = -89.3, scale = "tiny")
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Geologic maps:

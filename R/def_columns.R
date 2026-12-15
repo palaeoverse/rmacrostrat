@@ -36,15 +36,13 @@
 #'  William Gearty
 #' @section Reviewer(s):
 #'  Christopher D. Dean
-#' @examples
-#' \donttest{
+#' @examplesIf interactive()
 #' # Return all column definitions
 #' ex1 <- def_columns()
 #' # Return subsets of column definitions
 #' ex2 <- def_columns(column_group_id = 17)
 #' ex3 <- def_columns(column_id = c(22,24))
 #' ex4 <- def_columns(column_name = "Eastern Kentucky")
-#' }
 #' @export
 #' @family macrostrat
 def_columns <- function(column_id = NULL, column_group_id = NULL,
