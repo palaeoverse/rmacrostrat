@@ -83,13 +83,13 @@ Bethany Allen
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 # Return a specific point
 ex1 <- get_map_points(point_id = 1)
 # Return all points within a user-specified bounding box
 ex2 <- get_map_points(min_lng = -80, min_lat = 40,
                       max_lng = -70, max_lat = 50)
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Geologic maps:

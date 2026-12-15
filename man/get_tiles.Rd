@@ -139,12 +139,12 @@ Lewis A. Jones
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 # get single carto tile of the world
 ex1 <- get_tiles()
 # get specific tile at a higher zoom
 ex2 <- get_tiles(zoom = 6, x = 5, y = 5)
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Geologic maps:

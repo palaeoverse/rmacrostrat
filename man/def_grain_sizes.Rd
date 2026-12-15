@@ -65,12 +65,12 @@ William Gearty
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
  # Return all definitions
  ex1 <- def_grain_sizes()
  # Return grain sizes by group
  ex2 <- def_grain_sizes(grain_group = "Gravel")
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Geologic features and attributes:

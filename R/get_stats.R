@@ -24,11 +24,9 @@
 #' William Gearty
 #' @section Reviewer(s):
 #' Bethany Allen
-#' @examples
-#' \donttest{
+#' @examplesIf interactive()
 #' # Return all project statistics
 #' ex1 <- get_stats()
-#' }
 #' @export
 #' @family meta
 get_stats <- function() {
