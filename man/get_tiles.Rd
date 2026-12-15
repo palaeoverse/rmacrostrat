@@ -50,7 +50,7 @@ polygons. It includes 24 variables:
 \item \code{tile}: An identifier of the form "x/y" for the tile that
 contains the polygon. Not included if \code{combined = FALSE}.
 \item \code{map_id}: The unique identifier for a polygon (see
-[get_map_outcrop[]).
+\code{\link[=get_map_outcrop]{get_map_outcrop()}}.
 \item \code{source_id}: An integer that corresponds to the original map
 sources (see \code{\link[=def_sources]{def_sources()}}).
 \item \code{legend_id}: An integer that corresponds to the
@@ -131,12 +131,12 @@ Lewis A. Jones
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 # get single carto tile of the world
 ex1 <- get_tiles()
 # get specific tile at a higher zoom
 ex2 <- get_tiles(zoom = 6, x = 5, y = 5)
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Geologic maps:

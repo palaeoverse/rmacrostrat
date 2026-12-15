@@ -92,14 +92,14 @@ William Gearty
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 # Return all intervals
 ex1 <- def_intervals()
 # Return all specific timescale intervals
 ex2 <- def_intervals(timescale = "international ages")
 # Return for specific age
 ex3 <- def_intervals(timescale = "international ages", age = 70)
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Timescales and time intervals:

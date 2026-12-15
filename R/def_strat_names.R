@@ -83,8 +83,7 @@
 #'   Christopher D. Dean
 #' @section Reviewer(s):
 #'   Bethany Allen
-#' @examples
-#' \donttest{
+#' @examplesIf interactive()
 #' # Return a sample of stratigraphic names
 #' ex1 <- def_strat_names()
 #' # Return all stratigraphic names associated with a particular stratigraphic
@@ -92,7 +91,6 @@
 #' ex2 <- def_strat_names(strat_name = "Hell Creek")
 #' # Return all stratigraphic names that intersect with a chosen time interval
 #' ex3 <- def_strat_names(interval_name = "Campanian")
-#' }
 #' @export
 #' @family defs_strat
 def_strat_names <- function(strat_name = NULL, interval_name = NULL,

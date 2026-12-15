@@ -60,7 +60,7 @@ Bethany Allen
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 # return all lithology definitions
 ex1 <- def_lithologies()
 # return a definition for sandstone
@@ -69,7 +69,7 @@ ex2 <- def_lithologies(lithology = "sandstone")
 ex3 <- def_lithologies(lithology_type = "sedimentary")
 # return definitions for lithologies using their unique ID numbers
 ex4 <- def_lithologies(lithology_id = c(1,5))
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Geologic features and attributes:

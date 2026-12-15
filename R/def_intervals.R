@@ -62,15 +62,13 @@
 #' @section Reviewer(s):
 #'   William Gearty
 #'
-#' @examples
-#' \donttest{
+#' @examplesIf interactive()
 #' # Return all intervals
 #' ex1 <- def_intervals()
 #' # Return all specific timescale intervals
 #' ex2 <- def_intervals(timescale = "international ages")
 #' # Return for specific age
 #' ex3 <- def_intervals(timescale = "international ages", age = 70)
-#' }
 #' @export
 #' @family defs_time
 def_intervals <- function(timescale = NULL,

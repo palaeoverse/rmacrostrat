@@ -42,10 +42,10 @@ Bethany Allen
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 # Return all project statistics
 ex1 <- get_stats()
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 Macrostrat database metadata:

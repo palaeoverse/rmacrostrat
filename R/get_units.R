@@ -205,13 +205,11 @@
 #' @details More information can be found for the inputs for this function
 #' using the definition functions (beginning with \code{def_}).
 #'
-#' @examples
-#' \donttest{
+#' @examplesIf interactive()
 #' # Get units with a specific stratigraphic name
 #' ex1 <- get_units(strat_name = "Hell Creek")
 #' # Get units at a specific geographic coordinate
 #' ex2 <- get_units(lng = -110.9, lat = 48.4)
-#' }
 #' @export
 #' @family macrostrat
 get_units <- function(unit_id = NULL, section_id = NULL, column_id = NULL,

@@ -28,15 +28,13 @@
 #'  Christopher D. Dean
 #' @section Reviewer(s):
 #'  Lewis A. Jones
-#' @examples
-#' \donttest{
+#' @examplesIf interactive()
 #' # Return all environment definitions
 #' ex1 <- def_environments()
 #' # Return subsets of environment definitions
 #' ex2 <- def_environments(environ = "reef")
 #' ex3 <- def_environments(environ_type = "carbonate")
 #' ex4 <- def_environments(environ_class = "marine")
-#' }
 #' @export
 #' @family defs_feat
 def_environments <- function(environ = NULL, environ_type = NULL,

@@ -71,10 +71,10 @@ e2022GC010655. \doi{10.1029/2022GC010655}.
 }
 
 \examples{
-\donttest{
+\dontshow{if (interactive()) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
 # Return all core information for a specific site
 core_info <- def_drilling_sites(site = "U1547")
-}
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 External data:

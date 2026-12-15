@@ -88,15 +88,13 @@
 #' @details Potential Macrostrat map scales are "tiny" (global), "small"
 #'   (continental), "medium" (regional), or "large" (local).
 #'
-#' @examples
-#' \donttest{
+#' @examplesIf interactive()
 #'  # Get legend components by ID of the original source map
 #'  ex1 <- get_map_legends(source_id = 1)
 #'  # Get legend components for any sedimentary lithologies
 #'  ex2 <- get_map_legends(lithology_type = "sedimentary")
 #'  # Get any legend components that have comments with the word 'breccia'
 #'  ex3 <- get_map_legends(comments = "breccia")
-#' }
 #' @export
 #' @family maps
 get_map_legends <- function(source_id = NULL,

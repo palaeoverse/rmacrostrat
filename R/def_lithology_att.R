@@ -22,13 +22,11 @@
 #'  Bethany Allen
 #' @section Reviewer(s):
 #'  Christopher D. Dean
-#' @examples
-#' \donttest{
+#' @examplesIf interactive()
 #' # Return all lithology attribute definitions
 #' ex1 <- def_lithology_att()
 #' # Return subsets of lithology attribute definitions
 #' ex2 <- def_lithology_att(att_type = "sed structure")
-#' }
 #' @export
 #' @family defs_feat
 def_lithology_att <- function(lithology_att = NULL,
