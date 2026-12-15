@@ -131,7 +131,7 @@
 #' ex2 <- get_tiles(zoom = 6, x = 5, y = 5)
 #' @export
 #' @importFrom protolite read_mvt_sf
-#' @importFrom httr GET content http_error
+#' @importFrom httr RETRY content http_error timeout
 #' @importFrom sf st_union
 #' @importFrom utils txtProgressBar setTxtProgressBar
 #' @family maps
@@ -180,7 +180,9 @@ get_tiles <- function(zoom = 0, x = NULL, y = NULL, combined = TRUE) {
         "https://tiles.macrostrat.org/", "carto", "/",
         zoom, "/", i, "/", j
       )
-      res <- GET(url)
+      # retry temporary server errors (HTTP 502-504)
+      res <- RETRY("GET", url, config = timeout(60), times = 3,
+                   terminate_on = c(400:501, 505:599))
       if (http_error(res)) {
         stop("Tile does not exist: ", url)
       }
