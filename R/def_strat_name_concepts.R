@@ -9,6 +9,15 @@
 #'   Creek").
 #' @param strat_concept_id \code{integer}. The unique identification number(s)
 #'   of the desired stratigraphic name concept(s) to return a definition for.
+#' @param strat_concept_like \code{character}. A partial name of the desired
+#'   stratigraphic name concept(s) to return a definition for (e.g., "Manc"
+#'   matches "Mancos").
+#' @param last_id \code{integer}. Used to page through results: only
+#'   definitions with an identification number greater than `last_id` are
+#'   returned.
+#' @param page_size \code{integer}. Used to page through results: the maximum
+#'   number of definitions to return. Requires `last_id` (e.g., `last_id = 0`
+#'   for the first page).
 #'
 #' @return A `data.frame` containing the following columns:
 #' \itemize{
@@ -60,16 +69,25 @@
 #' @export
 #' @family defs_strat
 def_strat_name_concepts <- function(strat_concept_name = NULL,
-                                    strat_concept_id = NULL) {
+                                    strat_concept_id = NULL,
+                                    strat_concept_like = NULL,
+                                    last_id = NULL, page_size = NULL) {
   # Error handling
   # Collect input arguments as a list
   args <- as.list(environment())
   # Check whether class of arguments is valid
-  ref <- list(strat_concept_name = "character", strat_concept_id = "integer")
+  ref <- list(strat_concept_name = "character", strat_concept_id = "integer",
+              strat_concept_like = "character", last_id = "integer",
+              page_size = "integer")
   check_arguments(x = args, ref = ref)
+  # page_size is ignored by the API without last_id
+  if (!is.null(page_size) && is.null(last_id)) {
+    stop("`last_id` must be specified when using `page_size`.")
+  }
   # Recode names
   api_names <- list(strat_concept_id = "concept_id",
-                    strat_concept_name = "concept_name")
+                    strat_concept_name = "concept_name",
+                    strat_concept_like = "concept_like")
   # Match names
   rpl <- match(x = names(api_names), table = names(args))
   # Replace names

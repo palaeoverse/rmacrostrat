@@ -7,7 +7,11 @@ test_that("get_sections works", {
                                             list(age_top = 70,
                                                  age_bottom = 75),
                                             lithology = "sandstone",
-                                            environ_type = "siliciclastic"),
+                                            environ_type = "siliciclastic",
+                                            strat_name_concept_id = 8598,
+                                            list(column_id = 10,
+                                                 column_type = "column",
+                                                 column_status = "active")),
                           fail_args = list(lat = 43, # needs lng
                                            lng = 43, # needs lat
                                            age_top = 50, # needs age_bottom
@@ -20,11 +24,13 @@ test_that("get_sections works", {
                                            # wrong argument
                                            lithology_set = "sedimentary",
                                            # wrong type
-                                           section_id = "test"),
+                                           section_id = "test",
+                                           # invalid value
+                                           column_status = "test"),
                           fail_msgs = c(err$lng_needed, err$lat_needed,
                                         err$age_both, err$lng_range,
                                         err$lat_range, err$age_order,
-                                        err$unused, err$class),
+                                        err$unused, err$class, err$column_status),
                           warn_args = list(section_id = -50),
                           col_no = 12)
 })

@@ -2,7 +2,9 @@ test_that("get_map_points works", {
   rmacrostrat_test_checks(fn = get_map_points,
                           check_args = list(point_id = 1,
                                             list(min_lng = -80, min_lat = 40,
-                                                 max_lng = -70, max_lat = 50)),
+                                                 max_lng = -70, max_lat = 50),
+                                            list(source_id = 34,
+                                                 comments = "vertical")),
                           fail_args = list(min_lat = 43, # needs other args
                                            # invalid lat/lng values
                                            list(min_lng = -80, min_lat = -200,
@@ -29,7 +31,9 @@ test_that("get_map_points works", {
                                         "should be less than `max_lat`.",
                                         "should be less than `max_lng`.",
                                         err$unused, err$class),
-                          warn_args = list(point_id = -1),
+                          warn_args = list(point_id = -1,
+                                           list(source_id = 34,
+                                                certainty = "zzzz")),
                           col_no = 9)
   expect_true(is.data.frame(get_map_points(point_id = 1, sf = FALSE)))
   expect_false(any(class(get_map_points(point_id = 1, sf = FALSE)) == "sf"))

@@ -4,7 +4,13 @@
 \alias{def_drilling_sites}
 \title{Define objects associated with eODP}
 \usage{
-def_drilling_sites(program = NULL, exp = NULL, site = NULL, sf = FALSE)
+def_drilling_sites(
+  program = NULL,
+  exp = NULL,
+  site = NULL,
+  column_id = NULL,
+  sf = FALSE
+)
 }
 \arguments{
 \item{program}{\code{character}. The name of a drilling program (i.e.,
@@ -15,6 +21,9 @@ expedition(s) to return a definition for (formerly known as 'leg(s)').}
 
 \item{site}{\code{character}. The unique identification number(s) of drilling
 site(s) to return a definition for.}
+
+\item{column_id}{\code{integer}. The unique identification number(s) of
+the Macrostrat column(s) to return drilling site definitions for.}
 
 \item{sf}{\code{logical}. Should the results be returned as an \code{sf} object?
 Defaults to \code{FALSE}.}

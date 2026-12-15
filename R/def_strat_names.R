@@ -3,7 +3,8 @@
 #'   stratigraphic names in the Macrostrat database. By default, all
 #'   stratigraphic name definitions are returned.
 #' @param strat_name \code{character}. The name(s) of the desired stratigraphic
-#'   unit(s) to return a definition for.
+#'   unit(s) to return a definition for. Names are matched loosely (e.g., "Hell"
+#'   matches "Hell Creek"); see `strat_name_exact` for exact matching.
 #' @param interval_name \code{character}. The chronostratigraphic interval name
 #'   (e.g., "Campanian") for which to return stratigraphic name definitions.
 #'   This returns `strat_names` with an age declared in Macrostrat, whose age
@@ -25,6 +26,14 @@
 #'   of all levels) that the requested name(s) belongs to. The "down" option
 #'   will return any direct children of the requested stratigraphic name(s). Can
 #'   only be used with `strat_name_id`.
+#' @param strat_name_exact \code{character}. The exact name(s) of the desired
+#'   stratigraphic unit(s) to return a definition for (e.g., "Hell Creek").
+#' @param last_id \code{integer}. Used to page through results: only
+#'   definitions with an identification number greater than `last_id` are
+#'   returned.
+#' @param page_size \code{integer}. Used to page through results: the maximum
+#'   number of definitions to return. Requires `last_id` (e.g., `last_id = 0`
+#'   for the first page).
 #' @return A `data.frame` containing the following columns:
 #' \itemize{
 #'   \item \code{strat_name}: The short-form stratigraphic name (e.g. "Hell
@@ -95,16 +104,21 @@
 #' @family defs_strat
 def_strat_names <- function(strat_name = NULL, interval_name = NULL,
     rank = NULL, concept_id = NULL, ref_id = NULL, strat_name_id = NULL,
-    rule = NULL) {
+    rule = NULL, strat_name_exact = NULL, last_id = NULL, page_size = NULL) {
   # Error handling
   # Collect input arguments as a list
   args <- as.list(environment())
   # Check whether class of arguments is valid
   ref <- list(strat_name = "character", interval_name = "character",
     rank = "character", concept_id = "integer", ref_id = "character",
-    strat_name_id = "integer", rule = "character"
+    strat_name_id = "integer", rule = "character",
+    strat_name_exact = "character", last_id = "integer", page_size = "integer"
   )
   check_arguments(x = args, ref = ref)
+  # page_size is ignored by the API without last_id
+  if (!is.null(page_size) && is.null(last_id)) {
+    stop("`last_id` must be specified when using `page_size`.")
+  }
   # Give error/warning for rule
   if (!is.null(rule) && rule != "all" && rule != "down"
       ) {
@@ -114,7 +128,8 @@ def_strat_names <- function(strat_name = NULL, interval_name = NULL,
     warning("`rule` is only enacted when searching using `strat_name_id`.")
   }
   # Recode names
-  api_names <- list(strat_name = "strat_name_like")
+  api_names <- list(strat_name = "strat_name_like",
+                    strat_name_exact = "strat_name")
   # Match names
   rpl <- match(x = names(api_names), table = names(args))
   # Replace names

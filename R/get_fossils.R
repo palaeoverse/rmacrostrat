@@ -54,6 +54,10 @@
 #' @param strat_name_id \code{integer}. Filter PBDB collections to those
 #'   containing a unit that matches one or more stratigraphic name(s) as
 #'   specified by their unique identification number(s).
+#' @param strat_name_concept_id \code{integer}. Filter PBDB collections to
+#'   those in units matching one or more stratigraphic name concept(s) as
+#'   specified by their unique identification number(s) (see
+#'   [def_strat_name_concepts()]).
 #' @param sf \code{logical}. Should the results be returned as an `sf` object?
 #'   Defaults to `FALSE`.
 #' @return A \code{dataframe} containing the following columns:
@@ -125,7 +129,7 @@ get_fossils <- function(unit_id = NULL, column_id = NULL,
                         econ = NULL, econ_id = NULL,
                         econ_type = NULL, econ_class = NULL,
                         project_id = NULL, strat_name_id = NULL,
-                        sf = FALSE) {
+                        strat_name_concept_id = NULL, sf = FALSE) {
   # Error handling
   # Collect input arguments as a list
   args <- as.list(environment())
@@ -151,6 +155,7 @@ get_fossils <- function(unit_id = NULL, column_id = NULL,
     econ_class = "character",
     project_id = "integer",
     strat_name_id = "integer",
+    strat_name_concept_id = "integer",
     sf = "logical"
   )
   check_arguments(x = args, ref = ref)

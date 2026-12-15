@@ -6,7 +6,8 @@ test_that("get_fossils works", {
                                                  age_top = 66,
                                                  age_bottom = 73),
                                             list(environ_type = "fluvial",
-                                                 age =  253)),
+                                                 age =  253),
+                                            strat_name_concept_id = 8598),
                           fail_args = list(age_top = 50, # needs age_bottom
                                            # age_top must be less
                                            list(age_top = 100, age_bottom = 50),

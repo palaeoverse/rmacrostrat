@@ -57,7 +57,7 @@ def_columns <- function(column_id = NULL, column_group_id = NULL,
   check_arguments(x = args, ref = ref)
   # Change arguments to default api names
   api_names <- list(column_group_id = "col_group_id", column_id = "col_id",
-                    column_name = "col_name")
+                    column_name = "col_name", status = "status_code")
   # Match names
   rpl <- match(x = names(api_names), table = names(args))
   # Replace names

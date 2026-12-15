@@ -35,7 +35,13 @@ get_units(
   econ_type = NULL,
   econ_class = NULL,
   project_id = NULL,
+  strat_name_concept_id = NULL,
+  column_type = NULL,
+  column_status = NULL,
   adjacents = FALSE,
+  show_position = FALSE,
+  summarize_measures = FALSE,
+  geom_age = NULL,
   sf = FALSE
 )
 }
@@ -144,9 +150,33 @@ commodity").}
 one or more Macrostrat project(s) as specified by their unique
 identification number(s).}
 
+\item{strat_name_concept_id}{\code{integer}. Filter units to those
+matching one or more stratigraphic name concept(s) as specified by their
+unique identification number(s) (see \code{\link[=def_strat_name_concepts]{def_strat_name_concepts()}}).}
+
+\item{column_type}{\code{character}. Filter units to those in columns of a
+given type (e.g., "column" or "section").}
+
+\item{column_status}{\code{character}. Filter units to those in columns with
+one or more statuses ("active", "in process", or "obsolete"). If
+\code{NULL} (the default), only active columns are used.}
+
 \item{adjacents}{\code{logical}. If \code{column_id} or \code{lat}/\code{lng} is
 specified, should all units that touch the specified column be returned?
 Defaults to \code{FALSE}.}
+
+\item{show_position}{\code{logical}. Should the position of the top and
+bottom of each unit within its section be returned (\code{t_pos} and \code{b_pos})?
+Defaults to \code{FALSE}.}
+
+\item{summarize_measures}{\code{logical}. Should the \code{measure} column
+contain summary statistics for the measurements associated with each unit,
+instead of their classes and types? Defaults to \code{FALSE}.}
+
+\item{geom_age}{\code{character}. If \code{sf} is \code{TRUE}, which coordinates to
+use for each unit's geometry: "modern" (the present-day column centroid;
+the default), "top" (the paleocoordinates at the unit's top age), or
+"bottom" (the paleocoordinates at the unit's bottom age).}
 
 \item{sf}{\code{logical}. Should the results be returned as an \code{sf} object?
 Defaults to \code{FALSE}.}
@@ -221,6 +251,18 @@ attributes present within the unit, with the following columns:
 \item \code{measure_type}: the type of measures (e.g., "minor
 elements").
 }
+If \code{summarize_measures} is \code{TRUE}, it instead contains summary
+statistics for each measurement type, with the following columns:
+\itemize{
+\item \code{measure_id}: The unique identification number of the
+measurement type.
+\item \code{measure}: The name of the measurement (e.g., "SiO2").
+\item \code{mean}: The mean of the measurement values.
+\item \code{stddev}: The standard deviation of the measurement
+values.
+\item \code{n}: The number of measurements.
+\item \code{unit}: The units of the measurement values.
+}
 \item \code{notes}: Unit specific notes.
 \item \code{color}: Recommended coloring for units based on dominant
 lithology.
@@ -262,6 +304,10 @@ which the unit belongs to at bottom age (\code{clat} rotated to \code{b_age}).
 \item \code{b_plng}: The paleolongitude of the the centroid of the
 column which the unit belongs to at bottom age (\code{clng} rotated to
 \code{b_age}).
+\item \code{t_pos}: The position of the top of the unit within its
+section. Only returned if \code{show_position} is \code{TRUE}.
+\item \code{b_pos}: The position of the bottom of the unit within its
+section. Only returned if \code{show_position} is \code{TRUE}.
 }
 If \code{sf} is \code{TRUE}, an \code{sf} object is returned instead, with a "geometry"
 column that contains the spatial data instead of the \code{clat}/\code{clng} columns.

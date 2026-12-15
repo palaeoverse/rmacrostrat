@@ -4,7 +4,13 @@
 \alias{def_strat_name_concepts}
 \title{Define stratigraphic name concepts}
 \usage{
-def_strat_name_concepts(strat_concept_name = NULL, strat_concept_id = NULL)
+def_strat_name_concepts(
+  strat_concept_name = NULL,
+  strat_concept_id = NULL,
+  strat_concept_like = NULL,
+  last_id = NULL,
+  page_size = NULL
+)
 }
 \arguments{
 \item{strat_concept_name}{\code{character}. The name(s) of the desired
@@ -13,6 +19,18 @@ Creek").}
 
 \item{strat_concept_id}{\code{integer}. The unique identification number(s)
 of the desired stratigraphic name concept(s) to return a definition for.}
+
+\item{strat_concept_like}{\code{character}. A partial name of the desired
+stratigraphic name concept(s) to return a definition for (e.g., "Manc"
+matches "Mancos").}
+
+\item{last_id}{\code{integer}. Used to page through results: only
+definitions with an identification number greater than \code{last_id} are
+returned.}
+
+\item{page_size}{\code{integer}. Used to page through results: the maximum
+number of definitions to return. Requires \code{last_id} (e.g., \code{last_id = 0}
+for the first page).}
 }
 \value{
 A \code{data.frame} containing the following columns:

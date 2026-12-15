@@ -1,7 +1,8 @@
 test_that("def_drilling_sites works", {
   rmacrostrat_test_checks(fn = def_drilling_sites,
                           def_args = list(sf = TRUE),
-                          check_args = list(site = "U1547", exp = "385"),
+                          check_args = list(site = "U1547", exp = "385",
+                                            column_id = 5704),
                           fail_args = list(# wrong argument
                                            program_id = 1,
                                            # wrong type
@@ -11,7 +12,8 @@ test_that("def_drilling_sites works", {
                           col_no = 18, check_null = TRUE)
   rmacrostrat_test_checks(fn = def_drilling_sites,
                           def_args = list(sf = FALSE),
-                          check_args = list(site = "U1547", exp = "385"),
+                          check_args = list(site = "U1547", exp = "385",
+                                            column_id = 5704),
                           fail_args = list(# wrong argument
                                            program_id = 1,
                                            # wrong type
