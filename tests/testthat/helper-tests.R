@@ -3,6 +3,8 @@
 # def_args: the default arguments to use for all tests
 # check_args: sets of arguments to check, all of which should PASS
 # fail_args: sets of arguments to check, all of which should FAIL
+# fail_msgs: the expected error message (or part of it) for each of
+#   fail_args, in the same order
 # warn_args: sets of arguments to check, all of which should throw warnings
 # check_sf: whether to check the function with both sf = FALSE and sf = TRUE
 #   note that some endpoints return different numbers of columns depending on
@@ -10,27 +12,31 @@
 # check_null: whether to check the function with ONLY the default arguments
 rmacrostrat_test_checks <- function(fn, col_no, def_args = list(),
                                     check_args = list(), fail_args = list(),
-                                    warn_args = list(),
+                                    fail_msgs = character(), warn_args = list(),
                                     check_sf = FALSE, check_null = FALSE) {
   skip_if_offline(host = "macrostrat.org")
   if (check_sf) {
     # check explicitly with sf
     def_args$sf <- TRUE
-    generic_checks(fn, col_no + 1, def_args, check_args, fail_args, warn_args,
+    generic_checks(fn, col_no + 1, def_args, check_args, fail_args, fail_msgs,
+                   warn_args,
                    clss = c("data.frame", "sf"), check_null = check_null)
     # check explicitly without sf
     def_args$sf <- FALSE
-    generic_checks(fn, col_no, def_args, check_args, fail_args, warn_args,
+    generic_checks(fn, col_no, def_args, check_args, fail_args, fail_msgs,
+                   warn_args,
                    clss = "data.frame", not_clss = "sf",
                    check_null = check_null)
   } else {
-    generic_checks(fn, col_no, def_args, check_args, fail_args, warn_args,
+    generic_checks(fn, col_no, def_args, check_args, fail_args, fail_msgs,
+                   warn_args,
                    clss = "data.frame", check_null = check_null)
   }
 }
 
-generic_checks <- function(fn, col_no, args, check_args, fail_args, warn_args,
-                           clss = c(), not_clss = c(), check_null = FALSE) {
+generic_checks <- function(fn, col_no, args, check_args, fail_args, fail_msgs,
+                           warn_args, clss = c(), not_clss = c(),
+                           check_null = FALSE) {
   # check with default arguments (pass if sf is the only argument)
   if (check_null) {
     dat <- do.call(fn, args)
@@ -90,11 +96,13 @@ generic_checks <- function(fn, col_no, args, check_args, fail_args, warn_args,
                                       full_args, collapse = "; "),
                                ") returned at least one row"))
   }
-  # check individual failing arguments
+  # check individual failing arguments, each with its expected error message
+  expect_length(fail_msgs, length(fail_args))
   for (i in seq_along(fail_args)) {
     full_args <- comb_lists(args, fail_args, i)
     suppressMessages(expect_error(
       do.call(fn, full_args),
+      regexp = fail_msgs[i], fixed = TRUE,
       label = paste0("Using the specified args (",
                      paste0(names(full_args), " = ",
                             full_args, collapse = "; "), ")")
@@ -135,3 +143,16 @@ with_mock_response <- function(status, body, code) {
                        GET = function(...) fake_response(status, body),
                        .package = "rmacrostrat")
 }
+
+# Common argument-validation error messages, for fail_msgs
+err <- list(
+  unused = "unused argument",
+  class = "Invalid class of argument(s).",
+  lat_lng = "`lat` and `lng` must both be specified",
+  lat_range = "`lat` should be less than 90 and more than -90.",
+  lng_range = "`lng` should be less than 180 and more than -180.",
+  lat_needed = "`lat` required if `lng` specified.",
+  lng_needed = "`lng` required if `lat` specified.",
+  age_both = "`age_top` and `age_bottom` must both be specified",
+  age_order = "`age_top` must be younger/less than `age_bottom`."
+)

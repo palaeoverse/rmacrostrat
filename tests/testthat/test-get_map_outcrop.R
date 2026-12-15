@@ -13,6 +13,8 @@ test_that("get_map_outcrop works", {
                                            scaley = TRUE,
                                            # wrong type
                                            list(scale = 5)),
+                          fail_msgs = c(err$lat_lng, err$lng_range,
+                                        err$lat_range, err$unused, err$class),
                           warn_args = list(map_id = -10),
                           col_no = 20)
   rmacrostrat_test_checks(fn = get_map_outcrop,
@@ -29,6 +31,8 @@ test_that("get_map_outcrop works", {
                                            scaley = TRUE,
                                            # wrong type
                                            list(scale = 5)),
+                          fail_msgs = c(err$lat_lng, err$lng_range,
+                                        err$lat_range, err$unused, err$class),
                           warn_args = list(map_id = -10),
                           col_no = 21)
 })

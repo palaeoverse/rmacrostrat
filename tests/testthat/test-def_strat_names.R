@@ -9,6 +9,8 @@ test_that("def_strat_names works", {
                                            strat_name = 1,
                                            # wrong rule
                                            rule = "test"),
+                          fail_msgs = c(err$unused, err$class,
+                                        "`rule` can only be 'all' or 'down'."),
                           warn_args = list(strat_name = "test",
                                            # warning when using rule incorrectly
                                            rule = "all"),

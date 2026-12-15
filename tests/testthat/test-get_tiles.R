@@ -38,18 +38,28 @@ test_that("get_tiles works", {
   expect_warning(ex6 <- combine_tiles(units_only), "No lines found")
   expect_equal(nrow(ex6$units), 2)
   expect_equal(nrow(ex6$lines), 0)
+})
 
-  expect_error(get_tiles(zoom = NULL))
-  suppressMessages(expect_error(get_tiles(zoom = "small")))
-  expect_error(get_tiles(zoom = -1))
-  suppressMessages(expect_error(get_tiles(x = "left")))
-  expect_error(get_tiles(x = -1))
-  suppressMessages(expect_error(get_tiles(y = "right")))
-  suppressMessages(expect_error(get_tiles(combined = "yes")))
-  expect_error(get_tiles(zoom = 2, x = 5))
-  expect_error(get_tiles(zoom = 2, y = 5))
-  expect_error(get_tiles(zoom = 2, x = c(0, 5)))
-  expect_error(get_tiles(zoom = 2, y = c(-1, 0)))
+test_that("get_tiles checks arguments", {
+  expect_error(get_tiles(zoom = NULL), "zoom must be specified", fixed = TRUE)
+  suppressMessages(expect_error(get_tiles(zoom = "small"), err$class,
+                                fixed = TRUE))
+  expect_error(get_tiles(zoom = -1), "zoom must be greater than or equal to 0",
+               fixed = TRUE)
+  suppressMessages(expect_error(get_tiles(x = "left"), err$class, fixed = TRUE))
+  expect_error(get_tiles(x = -1), "x must be between 0 and 0", fixed = TRUE)
+  suppressMessages(expect_error(get_tiles(y = "right"), err$class,
+                                fixed = TRUE))
+  suppressMessages(expect_error(get_tiles(combined = "yes"), err$class,
+                                fixed = TRUE))
+  expect_error(get_tiles(zoom = 2, x = 5), "x must be between 0 and 3",
+               fixed = TRUE)
+  expect_error(get_tiles(zoom = 2, y = 5), "y must be between 0 and 3",
+               fixed = TRUE)
+  expect_error(get_tiles(zoom = 2, x = c(0, 5)), "x must be between 0 and 3",
+               fixed = TRUE)
+  expect_error(get_tiles(zoom = 2, y = c(-1, 0)), "y must be between 0 and 3",
+               fixed = TRUE)
 })
 
 test_that("get_tiles errors are informative", {

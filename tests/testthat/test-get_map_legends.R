@@ -10,6 +10,9 @@ test_that("get_map_legends works", {
                                            # invalid values
                                            scale = "teeny",
                                            carto = "teeny"),
+                          fail_msgs = c(err$unused, err$class,
+                                        "Invalid value for `scale`.",
+                                        "Invalid value for `carto`."),
                           warn_args = list(source_id = -1),
                           col_no = 24)
 })
