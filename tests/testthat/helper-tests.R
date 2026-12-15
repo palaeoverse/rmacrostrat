@@ -119,3 +119,19 @@ comb_lists <- function(lst1, lst2, i) {
     return(c(lst1, lst2[i]))
   }
 }
+
+# Build a fake httr response for offline tests
+fake_response <- function(status, body, url = "https://macrostrat.org/api") {
+  structure(list(url = url, status_code = as.integer(status),
+                 headers = list(`content-type` = "application/json"),
+                 content = if (is.raw(body)) body else charToRaw(body)),
+            class = "response")
+}
+
+# Evaluate code with every Macrostrat request returning a fake response
+with_mock_response <- function(status, body, code) {
+  with_mocked_bindings(code,
+                       nslookup = function(...) "127.0.0.1",
+                       GET = function(...) fake_response(status, body),
+                       .package = "rmacrostrat")
+}

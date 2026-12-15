@@ -37,3 +37,67 @@ test_that("zzz works", {
   expect_error(GET_macrostrat("columns", query = list(interval_id = "Permian"),
                               format = "geojson_bare"))
 })
+
+test_that("GET_macrostrat errors are informative", {
+  # Connection failures
+  expect_error(with_mocked_bindings(GET_macrostrat("columns"),
+                                    nslookup = function(...) stop("offline"),
+                                    .package = "rmacrostrat"),
+               class = "rmacrostrat_connection_error")
+  timeout_get <- function(...) stop("Timeout was reached")
+  expect_error(with_mocked_bindings(GET_macrostrat("columns"),
+                                    nslookup = function(...) "127.0.0.1",
+                                    GET = timeout_get,
+                                    .package = "rmacrostrat"),
+               class = "rmacrostrat_connection_error",
+               regexp = "Timeout was reached")
+  # HTTP errors include the status and the API's own message
+  expect_error(with_mock_response(500, '{"error":{"message":"invalid input"}}',
+                                  GET_macrostrat("columns")),
+               class = "rmacrostrat_http_error",
+               regexp = "HTTP 500.*invalid input")
+  # Database errors may only report a code
+  expect_error(with_mock_response(500, '{"error":{"message":{"code":"42601"}}}',
+                                  GET_macrostrat("columns")),
+               class = "rmacrostrat_http_error", regexp = "code 42601")
+  expect_error(with_mock_response(404, "", GET_macrostrat("columns")),
+               class = "rmacrostrat_http_error", regexp = "HTTP 404")
+  # Query errors reported with a successful status
+  query_error <- '{"error":{"message":"Invalid query"}}'
+  for (fmt in c("json", "geojson", "csv")) {
+    expect_error(with_mock_response(200, query_error,
+                                    GET_macrostrat("columns", format = fmt)),
+                 class = "rmacrostrat_api_error", regexp = "Invalid query")
+  }
+  # Unreadable responses
+  for (fmt in c("json", "geojson", "csv")) {
+    expect_error(with_mock_response(200, "<html>Maintenance</html>",
+                                    GET_macrostrat("columns", format = fmt)),
+                 class = "rmacrostrat_response_error")
+    expect_error(with_mock_response(200, "",
+                                    GET_macrostrat("columns", format = fmt)),
+                 class = "rmacrostrat_response_error")
+  }
+  # Unexpected response structure
+  expect_error(with_mock_response(200, '{"success":{"v":2}}',
+                                  GET_macrostrat("columns")),
+               class = "rmacrostrat_response_error", regexp = "no data found")
+  # e.g. coordinates as strings
+  bad_geojson <- paste0('{"type":"FeatureCollection","features":[',
+                        '{"type":"Feature","properties":{"id":1},',
+                        '"geometry":{"type":"Point",',
+                        '"coordinates":["-83.7","35.6"]}}]}')
+  expect_error(with_mock_response(200, bad_geojson,
+                                  GET_macrostrat("columns",
+                                                 format = "geojson")),
+               class = "rmacrostrat_response_error", regexp = "invalid GeoJSON")
+  expect_error(with_mock_response(503, "", api_version()),
+               class = "rmacrostrat_http_error")
+  # Valid responses are still returned
+  dat <- with_mock_response(200, '{"success":{"v":2,"data":[{"a":1},{"a":2}]}}',
+                            GET_macrostrat("columns"))
+  expect_equal(nrow(dat), 2)
+  expect_warning(with_mock_response(200, '{"success":{"v":2,"data":[]}}',
+                                    GET_macrostrat("columns")),
+                 "No results")
+})

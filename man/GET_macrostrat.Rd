@@ -22,7 +22,9 @@ should the output be in? Valid options are "list" (the default) or "df"
 }
 \value{
 A \code{data.frame} (if \code{format} is "csv" or "json" and \code{output} is "df"), a \code{list} (if \code{format} is "json" and \code{output} is "list"), or
-\code{sf} object (if \code{format} is "geojson").
+\code{sf} object (if \code{format} is "geojson"). Errors are raised with
+class "rmacrostrat_error" and a subclass describing the problem (see
+\code{\link[=macrostrat_error]{macrostrat_error()}}).
 }
 \description{
 This function fetches data from \href{https://macrostrat.org}{Macrostrat} via the
