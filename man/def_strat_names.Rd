@@ -11,12 +11,16 @@ def_strat_names(
   concept_id = NULL,
   ref_id = NULL,
   strat_name_id = NULL,
-  rule = NULL
+  rule = NULL,
+  strat_name_exact = NULL,
+  last_id = NULL,
+  page_size = NULL
 )
 }
 \arguments{
 \item{strat_name}{\code{character}. The name(s) of the desired stratigraphic
-unit(s) to return a definition for.}
+unit(s) to return a definition for. Names are matched loosely (e.g., "Hell"
+matches "Hell Creek"); see \code{strat_name_exact} for exact matching.}
 
 \item{interval_name}{\code{character}. The chronostratigraphic interval name
 (e.g., "Campanian") for which to return stratigraphic name definitions.
@@ -44,6 +48,17 @@ will return the entire stratigraphic name hierarchy (parents and children
 of all levels) that the requested name(s) belongs to. The "down" option
 will return any direct children of the requested stratigraphic name(s). Can
 only be used with \code{strat_name_id}.}
+
+\item{strat_name_exact}{\code{character}. The exact name(s) of the desired
+stratigraphic unit(s) to return a definition for (e.g., "Hell Creek").}
+
+\item{last_id}{\code{integer}. Used to page through results: only
+definitions with an identification number greater than \code{last_id} are
+returned.}
+
+\item{page_size}{\code{integer}. Used to page through results: the maximum
+number of definitions to return. Requires \code{last_id} (e.g., \code{last_id = 0}
+for the first page).}
 }
 \value{
 A \code{data.frame} containing the following columns:

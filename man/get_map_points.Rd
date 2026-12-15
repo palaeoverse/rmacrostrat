@@ -12,6 +12,8 @@ get_map_points(
   max_lat = NULL,
   max_lng = NULL,
   source_id = NULL,
+  certainty = NULL,
+  comments = NULL,
   sf = TRUE
 )
 }
@@ -41,6 +43,12 @@ bounding box of the points to return. Requires \code{min_lat}, \code{min_lng}, a
 
 \item{source_id}{\code{integer}. The unique identification number(s) of the
 source(s) to filter the points by. Ignored if \code{point_id} is supplied.}
+
+\item{certainty}{\code{character}. Filter points to those whose certainty
+field contains this text (fuzzy matching).}
+
+\item{comments}{\code{character}. Filter points to those whose comments
+contain this text (fuzzy matching, e.g., "vertical").}
 
 \item{sf}{\code{logical}. Should the results be returned as an \code{sf} object?
 Defaults to \code{TRUE}.}

@@ -1,7 +1,9 @@
 test_that("def_columns works", {
   rmacrostrat_test_checks(fn = def_columns,
                           check_args = list(column_group_id = 17,
-                                            column_name = "Eastern Kentucky"),
+                                            column_name = "Eastern Kentucky",
+                                            list(project_id = 1,
+                                                 status = "obsolete")),
                           fail_args = list(# wrong argument
                                            column_system = 15,
                                            # wrong type

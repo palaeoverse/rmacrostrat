@@ -18,4 +18,9 @@ test_that("utils works", {
   )
 
   expect_length(filter_args(list(a = NULL, b = 1, c = NULL)), 1)
+
+  expect_true(check_values(NULL, "x", c("a", "b")))
+  expect_true(check_values(c("a", "b"), "x", c("a", "b")))
+  expect_error(check_values(c("a", "z"), "x", c("a", "b")),
+               "`x` must be one of: \"a\", \"b\".", fixed = TRUE)
 })

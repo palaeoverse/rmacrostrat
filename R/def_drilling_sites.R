@@ -10,6 +10,8 @@
 #'   expedition(s) to return a definition for (formerly known as 'leg(s)').
 #' @param site \code{character}. The unique identification number(s) of drilling
 #'   site(s) to return a definition for.
+#' @param column_id \code{integer}. The unique identification number(s) of
+#'   the Macrostrat column(s) to return drilling site definitions for.
 #' @param sf \code{logical}. Should the results be returned as an `sf` object?
 #'   Defaults to `FALSE`.
 #'
@@ -57,17 +59,17 @@
 #' @export
 #' @family external
 def_drilling_sites <- function(program = NULL, exp = NULL, site = NULL,
-                               sf = FALSE) {
+                               column_id = NULL, sf = FALSE) {
   # Error handling
   # Collect input arguments as a list
   args <- as.list(environment())
   # Check whether class of arguments is valid
   ref <- list(program = "character", exp = "character", site = "character",
-              sf = "logical"
+              column_id = "integer", sf = "logical"
   )
   check_arguments(x = args, ref = ref)
   # Recode names
-  api_names <- list(program = "epoch")
+  api_names <- list(program = "epoch", column_id = "col_id")
   # Match names
   rpl <- match(x = names(api_names), table = names(args))
   # Replace names

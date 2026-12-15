@@ -35,6 +35,9 @@ get_sections(
   econ_type = NULL,
   econ_class = NULL,
   project_id = NULL,
+  strat_name_concept_id = NULL,
+  column_type = NULL,
+  column_status = NULL,
   adjacents = FALSE
 )
 }
@@ -141,6 +144,17 @@ commodity").}
 \item{project_id}{\code{integer}. Filter sections to those contained within
 one or more Macrostrat project(s) as specified by their unique
 identification number(s).}
+
+\item{strat_name_concept_id}{\code{integer}. Filter sections to those
+matching one or more stratigraphic name concept(s) as specified by their
+unique identification number(s) (see \code{\link[=def_strat_name_concepts]{def_strat_name_concepts()}}).}
+
+\item{column_type}{\code{character}. Filter sections to those in columns of a
+given type (e.g., "column" or "section").}
+
+\item{column_status}{\code{character}. Filter sections to those in columns
+with one or more statuses ("active", "in process", or "obsolete"). If
+\code{NULL} (the default), only active columns are used.}
 
 \item{adjacents}{\code{logical}. If \code{column_id} or \code{lat}/\code{lng} is specified,
 should all sections that touch the specified column be returned? Defaults
