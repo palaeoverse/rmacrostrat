@@ -233,8 +233,17 @@ A `data.frame` containing the following columns:
 
 - `col_type`: The type of column.
 
+- `status_code`: The status of the column (e.g., "active").
+
 - `refs`: The unique identification number(s) for the reference(s)
   associated with the column.
+
+- `project_name`: The name of the project (see
+  [`def_projects()`](https://rmacrostrat.palaeoverse.org/dev/reference/def_projects.md)).
+
+- `refs_expanded`: A `data.frame` giving full details of the
+  reference(s) in `refs`, including `ref_id`, `citation`, `doi`, and
+  `url`.
 
 - `max_thick`: The maximum unit thickness in meters.
 

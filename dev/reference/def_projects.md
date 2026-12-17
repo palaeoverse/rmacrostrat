@@ -24,6 +24,9 @@ A `data.frame` containing:
 - `project_id`: The unique identification number of the Macrostrat
   project.
 
+- `slug`: A short, URL-friendly identifier for the Macrostrat project
+  (e.g., "north-america").
+
 - `project`: The name of the Macrostrat project.
 
 - `descrip`: Description of the Macrostrat project.
@@ -31,8 +34,14 @@ A `data.frame` containing:
 - `timescale_id`: The unique identification number of the timescale used
   in the Macrostrat project.
 
+- `members`: For composite projects, a `data.frame` of the member
+  projects (`id`, `name`, and `slug`); otherwise `NULL`.
+
 - `t_cols`: The total number of Macrostrat columns associated with the
   project.
+
+- `active_cols`: The total number of active Macrostrat columns
+  associated with the project.
 
 - `in_process_cols`: The total number of in-progress Macrostrat columns
   associated with the project.

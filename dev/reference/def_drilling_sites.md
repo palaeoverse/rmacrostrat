@@ -7,7 +7,7 @@ data for all drilling sites are returned.
 ## Usage
 
 ``` r
-def_drilling_sites(program = NULL, exp = NULL, site = NULL, sf = FALSE)
+def_drilling_sites(program = NULL, site = NULL, sf = FALSE)
 ```
 
 ## Arguments
@@ -16,11 +16,6 @@ def_drilling_sites(program = NULL, exp = NULL, site = NULL, sf = FALSE)
 
   `character`. The name of a drilling program (i.e., "DSDP", "ODP", or
   "IODP") to return a definition for.
-
-- exp:
-
-  `character`. The unique identification number(s) of drilling
-  expedition(s) to return a definition for (formerly known as 'leg(s)').
 
 - site:
 

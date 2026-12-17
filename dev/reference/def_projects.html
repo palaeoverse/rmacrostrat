@@ -79,12 +79,19 @@ the desired project(s) to return a definition for.</p></dd>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A <code>data.frame</code> containing:</p><ul><li><p><code>project_id</code>: The unique identification number of the
 Macrostrat project.</p></li>
+<li><p><code>slug</code>: A short, URL-friendly identifier for the Macrostrat
+project (e.g., "north-america").</p></li>
 <li><p><code>project</code>: The name of the Macrostrat project.</p></li>
 <li><p><code>descrip</code>: Description of the Macrostrat project.</p></li>
 <li><p><code>timescale_id</code>: The unique identification number of the
 timescale used in the Macrostrat project.</p></li>
+<li><p><code>members</code>: For composite projects, a <code>data.frame</code> of the
+member projects (<code>id</code>, <code>name</code>, and <code>slug</code>); otherwise
+<code>NULL</code>.</p></li>
 <li><p><code>t_cols</code>: The total number of Macrostrat columns associated
 with the project.</p></li>
+<li><p><code>active_cols</code>: The total number of active Macrostrat columns
+associated with the project.</p></li>
 <li><p><code>in_process_cols</code>: The total number of in-progress Macrostrat
 columns associated with the project.</p></li>
 <li><p><code>obsolete_cols</code>: The total number of obsolete Macrostrat
