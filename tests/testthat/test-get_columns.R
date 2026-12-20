@@ -27,5 +27,5 @@ test_that("get_columns works", {
                                         err$age_order, err$unused, err$class,
                                         err$column_status),
                           warn_args = list(lithology_class = "sedigneous"),
-                          col_no = 24, check_sf = TRUE)
+                          col_no = 27, check_sf = TRUE)
 })
