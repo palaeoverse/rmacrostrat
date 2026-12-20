@@ -66,6 +66,8 @@
 #'     shape element, in millions of years before present.
 #'   \item \code{best_int_name}: The best/most representative interval name
 #'     for the outcrop shape element.
+#'   \item \code{scale}: The map scale of the source ("tiny", "small",
+#'     "medium", or "large").
 #' }
 #'   If `sf` is `TRUE` (the default), an `sf` object is returned instead, with
 #'   the same columns plus a "geometry" column that contains the spatial data.
