@@ -4,14 +4,11 @@
 \alias{def_drilling_sites}
 \title{Define objects associated with eODP}
 \usage{
-def_drilling_sites(program = NULL, exp = NULL, site = NULL, sf = FALSE)
+def_drilling_sites(program = NULL, site = NULL, sf = FALSE)
 }
 \arguments{
 \item{program}{\code{character}. The name of a drilling program (i.e.,
 "DSDP", "ODP", or "IODP") to return a definition for.}
-
-\item{exp}{\code{character}. The unique identification number(s) of drilling
-expedition(s) to return a definition for (formerly known as 'leg(s)').}
 
 \item{site}{\code{character}. The unique identification number(s) of drilling
 site(s) to return a definition for.}
