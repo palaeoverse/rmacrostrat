@@ -6,8 +6,6 @@
 #'
 #' @param program \code{character}. The name of a drilling program (i.e.,
 #'   "DSDP", "ODP", or "IODP") to return a definition for.
-#' @param exp \code{character}. The unique identification number(s) of drilling
-#'   expedition(s) to return a definition for (formerly known as 'leg(s)').
 #' @param site \code{character}. The unique identification number(s) of drilling
 #'   site(s) to return a definition for.
 #' @param sf \code{logical}. Should the results be returned as an `sf` object?
@@ -54,13 +52,13 @@
 #' core_info <- def_drilling_sites(site = "U1547")
 #' @export
 #' @family external
-def_drilling_sites <- function(program = NULL, exp = NULL, site = NULL,
+def_drilling_sites <- function(program = NULL, site = NULL,
                                sf = FALSE) {
   # Error handling
   # Collect input arguments as a list
   args <- as.list(environment())
   # Check whether class of arguments is valid
-  ref <- list(program = "character", exp = "character", site = "character",
+  ref <- list(program = "character", site = "character",
               sf = "logical"
   )
   check_arguments(x = args, ref = ref)

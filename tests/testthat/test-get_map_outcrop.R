@@ -14,7 +14,7 @@ test_that("get_map_outcrop works", {
                                            # wrong type
                                            list(scale = 5)),
                           warn_args = list(map_id = -10),
-                          col_no = 20)
+                          col_no = 21)
   rmacrostrat_test_checks(fn = get_map_outcrop,
                           def_args = list(sf = TRUE),
                           check_args = list(list(lat = 43, lng = -89.3),
@@ -30,5 +30,5 @@ test_that("get_map_outcrop works", {
                                            # wrong type
                                            list(scale = 5)),
                           warn_args = list(map_id = -10),
-                          col_no = 21)
+                          col_no = 22)
 })
