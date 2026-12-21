@@ -36,6 +36,8 @@ get_columns(
   project_id = NULL,
   strat_name_concept_id = NULL,
   column_status = NULL,
+  column_group_id = NULL,
+  lithology_group = NULL,
   adjacents = FALSE,
   sf = FALSE
 )
@@ -146,6 +148,15 @@ unique identification number(s) (see \code{\link[=def_strat_name_concepts]{def_s
 \item{column_status}{\code{character}. Filter columns to those with one or
 more statuses ("active", "in process", or "obsolete"). If \code{NULL} (the
 default), only active columns are returned.}
+
+\item{column_group_id}{\code{integer}. Filter columns to those in one or
+more column group(s) as specified by their unique identification
+number(s) (see \code{\link[=def_columns]{def_columns()}}).}
+
+\item{lithology_group}{\code{character}. Filter columns to those containing
+a named lithology group (e.g., "sandstones", "mudrocks",
+"unconsolidated"). Older versions of the Macrostrat API ignore this
+filter.}
 
 \item{adjacents}{\code{logical}. If \code{column_id} or \code{lat}/\code{lng} is specified,
 should all columns that touch the specified column be returned? Defaults to

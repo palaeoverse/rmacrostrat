@@ -7,7 +7,11 @@ test_that("get_columns works", {
                                                  age_bottom = 150),
                                             strat_name_concept_id = 8598,
                                             list(project_id = 1,
-                                                 column_status = "obsolete")),
+                                                 column_status = "obsolete"),
+                                            column_group_id = 17,
+                                            list(project_id = 1,
+                                                 lithology_group =
+                                                   "sandstones")),
                           fail_args = list(lat = 43, # needs lng
                                            age_top = 50, # needs age_bottom
                                            # invalid longitude value
@@ -28,4 +32,10 @@ test_that("get_columns works", {
                                         err$column_status),
                           warn_args = list(lithology_class = "sedigneous"),
                           col_no = 27, check_sf = TRUE)
+})
+
+test_that("get_columns filters by column group", {
+  skip_if_offline(host = "macrostrat.org")
+  dat <- get_columns(column_group_id = 17)
+  expect_true(all(dat$col_group_id == 17))
 })
