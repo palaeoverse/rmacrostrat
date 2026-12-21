@@ -4,6 +4,7 @@
 * Examples that query the Macrostrat API now only run in interactive sessions (`@examplesIf interactive()`), so CRAN checks no longer fail when the API is unavailable or has changed
 * rmacrostrat now requires data.table >= 1.16.0
 * Removed the `exp` argument from `def_drilling_sites()`, because the Macrostrat API no longer supports it
+* More informative errors when Macrostrat is unreachable, times out, returns an HTTP error, or returns a response that cannot be read.
 
 # rmacrostrat 1.0.0
 
