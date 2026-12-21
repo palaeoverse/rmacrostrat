@@ -144,6 +144,18 @@ with_mock_response <- function(status, body, code) {
                        .package = "rmacrostrat")
 }
 
+# Evaluate code with Macrostrat requests returning fake responses in turn
+with_mock_responses <- function(responses, code) {
+  i <- 0
+  with_mocked_bindings(code,
+                       nslookup = function(...) "127.0.0.1",
+                       GET = function(...) {
+                         i <<- i + 1
+                         responses[[i]]
+                       },
+                       .package = "rmacrostrat")
+}
+
 # Common argument-validation error messages, for fail_msgs
 err <- list(
   unused = "unused argument",
