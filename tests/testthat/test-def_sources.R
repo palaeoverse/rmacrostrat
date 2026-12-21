@@ -12,6 +12,8 @@ test_that("def_sources works", {
                                            source_group = 70,
                                            # wrong type
                                            source_id = "test"),
+                          fail_msgs = c(err$lat_lng, err$lng_range,
+                                        err$lat_range, err$unused, err$class),
                           warn_args = list(source_id = -604),
                           col_no = 12, check_null = TRUE)
 
@@ -27,6 +29,8 @@ test_that("def_sources works", {
                                            source_group = 70,
                                            # wrong type
                                            source_id = "test"),
+                          fail_msgs = c(err$lat_lng, err$lng_range,
+                                        err$lat_range, err$unused, err$class),
                           warn_args = list(source_id = -604),
                           col_no = 11, check_null = TRUE)
 })

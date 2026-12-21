@@ -7,6 +7,8 @@ test_that("get_age_model works", {
                                            column_id = "test",
                                            # No input
                                            NULL),
+                          fail_msgs = c(err$unused, err$class,
+                                        "`column_id` or `section_id` must be"),
                           warn_args = list(column_id = -503),
                           col_no = 15)
 })

@@ -21,6 +21,14 @@ test_that("get_map_points works", {
                                            lithology_set = "sedimentary",
                                            # wrong type
                                            point_id = "test"),
+                          fail_msgs = c("`min_lng`, `max_lng`, `min_lat` and",
+                                        "`min_lat` should be more than -90.",
+                                        "`max_lat` should be less than 90.",
+                                        "`min_lng` should be more than -180.",
+                                        "`max_lng` should be less than 180.",
+                                        "should be less than `max_lat`.",
+                                        "should be less than `max_lng`.",
+                                        err$unused, err$class),
                           warn_args = list(point_id = -1),
                           col_no = 9)
   expect_true(is.data.frame(get_map_points(point_id = 1, sf = FALSE)))
