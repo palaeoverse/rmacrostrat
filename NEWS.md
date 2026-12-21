@@ -4,7 +4,7 @@
 * Examples that query the Macrostrat API now only run in interactive sessions (`@examplesIf interactive()`), so CRAN checks no longer fail when the API is unavailable or has changed
 * rmacrostrat now requires data.table >= 1.16.0
 * Removed the `exp` argument from `def_drilling_sites()`, because the Macrostrat API no longer supports it
-* More informative errors when Macrostrat is unreachable, times out, returns an HTTP error, or returns a response that cannot be read. Errors include the HTTP status and any message from the Macrostrat API, and have classes (e.g. `rmacrostrat_http_error`) inheriting from `rmacrostrat_error`
+* More informative errors when Macrostrat is unreachable, times out, returns an HTTP error, or returns a response that cannot be read.
 * Temporary workarounds for Macrostrat API bugs: `def_plates(plate_id = )` and `def_measurements(measurement_class = )` filter results locally when the API fails, `get_measurements(sf = TRUE)` handles coordinates returned as strings, and unrecognised values for some filters (e.g. `econ_type` in `def_econs()`) return no results with a warning instead of an error
 * Requests to Macrostrat are now retried automatically if the server is temporarily unavailable and time out after 60 seconds
 
