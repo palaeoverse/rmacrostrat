@@ -224,6 +224,8 @@ GET_macrostrat <- function(endpoint, query = list(), format = "json",
                            output = "df") {
   # Remove NULL arguments
   query_clean <- filter_args(query)
+  # sf is an rmacrostrat argument (set by format), not an API parameter
+  query_clean$sf <- NULL
   # Is Macrostrat and the user online?
   tryCatch(
     {

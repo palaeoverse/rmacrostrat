@@ -169,3 +169,22 @@ test_that("request_macrostrat retries temporary server errors", {
   res <- with_mock_retries(200, GET_macrostrat("columns"))
   expect_equal(res$requests, 1)
 })
+
+test_that("the sf argument is not sent to Macrostrat", {
+  urls <- character()
+  with_mocked_bindings(
+    with_mocked_bindings(
+      suppressWarnings(get_columns(column_id = 1, sf = TRUE)),
+      request_perform = function(req, handle, refresh = TRUE) {
+        urls <<- c(urls, req$url)
+        fake_response(200, '{"type":"FeatureCollection","features":[]}')
+      },
+      .package = "httr"
+    ),
+    nslookup = function(...) "127.0.0.1",
+    .package = "rmacrostrat"
+  )
+  expect_length(urls, 1)
+  expect_match(urls, "format=geojson_bare", fixed = TRUE)
+  expect_no_match(urls, "sf=", fixed = TRUE)
+})
