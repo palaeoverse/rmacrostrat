@@ -18,7 +18,7 @@ A wrapper around \code{\link[httr:RETRY]{httr::RETRY()}} that applies a timeout,
 failures, and turns connection failures into informative errors.
 }
 \details{
-Each attempt times out after 60 seconds. Up to three attempts are made if
+Each attempt times out after 60 seconds. Up to five attempts are made if
 Macrostrat returns HTTP 502, 503, or 504 (e.g. during a brief outage) or
 cannot be reached, with a short random wait between attempts.
 }
