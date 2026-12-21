@@ -84,10 +84,10 @@ test_that("get_tiles retries temporary server errors", {
   expect_false(inherits(res$value, "error"))
   expect_equal(res$requests, 2)
   expect_equal(res$timeout_ms, 60000)
-  # Gives up after three attempts
+  # Gives up after five attempts
   res <- with_mock_retries(503, capture.output(get_tiles()))
   expect_s3_class(res$value, "rmacrostrat_http_error")
-  expect_equal(res$requests, 3)
+  expect_equal(res$requests, 5)
   # Missing tiles are not retried
   res <- with_mock_retries(404, capture.output(get_tiles()))
   expect_match(conditionMessage(res$value), "Tile does not exist")

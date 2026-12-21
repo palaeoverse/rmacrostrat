@@ -146,17 +146,20 @@ test_that("request_macrostrat retries temporary server errors", {
   expect_equal(nrow(res$value), 1)
   expect_equal(res$requests, 2)
   expect_equal(res$timeout_ms, 60000)
-  # Gives up after three attempts
+  res <- with_mock_retries(c(rep(502, 4), 200), GET_macrostrat("columns"))
+  expect_equal(nrow(res$value), 1)
+  expect_equal(res$requests, 5)
+  # Gives up after five attempts
   for (status in 502:504) {
     res <- with_mock_retries(status, GET_macrostrat("columns"))
     expect_s3_class(res$value, "rmacrostrat_http_error")
     expect_match(conditionMessage(res$value), paste("HTTP", status))
-    expect_equal(res$requests, 3)
+    expect_equal(res$requests, 5)
   }
   # Connection failures are also retried
   res <- with_mock_retries(NA, GET_macrostrat("columns"))
   expect_s3_class(res$value, "rmacrostrat_connection_error")
-  expect_equal(res$requests, 3)
+  expect_equal(res$requests, 5)
   # Other errors and successful requests are not retried
   for (status in c(404, 500)) {
     res <- with_mock_retries(status, GET_macrostrat("columns"))
