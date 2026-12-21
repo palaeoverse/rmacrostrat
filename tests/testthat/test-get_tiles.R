@@ -75,3 +75,21 @@ test_that("get_tiles errors are informative", {
                class = "rmacrostrat_response_error",
                regexp = "invalid tile data")
 })
+
+test_that("get_tiles retries temporary server errors", {
+  # Succeeds after a temporary error
+  res <- with_mock_retries(c(502, 200),
+                           capture.output(get_tiles(combined = FALSE)),
+                           body = "")
+  expect_false(inherits(res$value, "error"))
+  expect_equal(res$requests, 2)
+  expect_equal(res$timeout_ms, 60000)
+  # Gives up after five attempts
+  res <- with_mock_retries(503, capture.output(get_tiles()))
+  expect_s3_class(res$value, "rmacrostrat_http_error")
+  expect_equal(res$requests, 5)
+  # Missing tiles are not retried
+  res <- with_mock_retries(404, capture.output(get_tiles()))
+  expect_match(conditionMessage(res$value), "Tile does not exist")
+  expect_equal(res$requests, 1)
+})

@@ -6,6 +6,7 @@
 * Removed the `exp` argument from `def_drilling_sites()`, because the Macrostrat API no longer supports it
 * More informative errors when Macrostrat is unreachable, times out, returns an HTTP error, or returns a response that cannot be read.
 * Temporary workarounds for Macrostrat API bugs: `def_plates(plate_id = )` and `def_measurements(measurement_class = )` filter results locally when the API fails, `get_measurements(sf = TRUE)` handles coordinates returned as strings, and unrecognised values for some filters (e.g. `econ_type` in `def_econs()`) return no results with a warning instead of an error
+* Requests to Macrostrat are now retried automatically if the server is temporarily unavailable and time out after 60 seconds
 
 # rmacrostrat 1.0.0
 
