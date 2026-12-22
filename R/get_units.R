@@ -85,6 +85,9 @@
 #' @param column_status \code{character}. Filter units to those in columns with
 #'   one or more statuses ("active", "in process", or "obsolete"). If
 #'   \code{NULL} (the default), only active columns are used.
+#' @param column_group_id \code{integer}. Filter units to those in one
+#'   or more column group(s) as specified by their unique identification
+#'   number(s) (see [def_columns()]).
 #' @param adjacents \code{logical}. If `column_id` or `lat`/`lng` is
 #'   specified, should all units that touch the specified column be returned?
 #'   Defaults to `FALSE`.
@@ -260,7 +263,8 @@ get_units <- function(unit_id = NULL, section_id = NULL, column_id = NULL,
                       econ = NULL, econ_id = NULL, econ_type = NULL,
                       econ_class = NULL, project_id = NULL,
                       strat_name_concept_id = NULL, column_type = NULL,
-                      column_status = NULL, adjacents = FALSE,
+                      column_status = NULL, column_group_id = NULL,
+                      adjacents = FALSE,
                       show_position = FALSE, summarize_measures = FALSE,
                       geom_age = NULL, sf = FALSE) {
   # Error handling
@@ -282,7 +286,8 @@ get_units <- function(unit_id = NULL, section_id = NULL, column_id = NULL,
               econ_id = "integer", econ_type = "character",
               econ_class = "character", project_id = "integer",
               strat_name_concept_id = "integer", column_type = "character",
-              column_status = "character", adjacents = "logical",
+              column_status = "character", column_group_id = "integer",
+              adjacents = "logical",
               show_position = "logical", summarize_measures = "logical",
               geom_age = "character", sf = "logical")
   # Check arguments
@@ -330,7 +335,8 @@ get_units <- function(unit_id = NULL, section_id = NULL, column_id = NULL,
                     lithology_group = "lith_group", lithology_id = "lith_id",
                     lithology_type = "lith_type",
                     pbdb_collection_no = "cltn_id", column_type = "col_type",
-                    column_status = "status_code")
+                    column_status = "status_code",
+                    column_group_id = "col_group_id")
   # Match names
   rpl <- match(x = names(api_names), table = names(args))
   # Replace names
