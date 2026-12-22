@@ -84,6 +84,9 @@
 #' @param column_status \code{character}. Filter sections to those in columns
 #'   with one or more statuses ("active", "in process", or "obsolete"). If
 #'   \code{NULL} (the default), only active columns are used.
+#' @param column_group_id \code{integer}. Filter sections to those in one
+#'   or more column group(s) as specified by their unique identification
+#'   number(s) (see [def_columns()]).
 #' @param adjacents \code{logical}. If `column_id` or `lat`/`lng` is specified,
 #'   should all sections that touch the specified column be returned? Defaults
 #'   to `FALSE`.
@@ -172,7 +175,7 @@ get_sections <- function(section_id = NULL, column_id = NULL, unit_id = NULL,
     pbdb_collection_no = NULL,
     econ = NULL, econ_id = NULL, econ_type = NULL, econ_class = NULL,
     project_id = NULL, strat_name_concept_id = NULL, column_type = NULL,
-    column_status = NULL, adjacents = FALSE) {
+    column_status = NULL, column_group_id = NULL, adjacents = FALSE) {
 
   # Error handling
   # Check specific argument constraints
@@ -220,7 +223,8 @@ get_sections <- function(section_id = NULL, column_id = NULL, unit_id = NULL,
               econ_id = "integer", econ_type = "character",
               econ_class = "character", project_id = "integer",
               strat_name_concept_id = "integer", column_type = "character",
-              column_status = "character", adjacents = "logical"
+              column_status = "character", column_group_id = "integer",
+              adjacents = "logical"
   )
   check_arguments(x = args, ref = ref)
   # Check column status values
@@ -239,7 +243,8 @@ get_sections <- function(section_id = NULL, column_id = NULL, unit_id = NULL,
                     lithology_group = "lith_group", lithology_id = "lith_id",
                     lithology_type = "lith_type",
                     pbdb_collection_no = "cltn_id", column_type = "col_type",
-                    column_status = "status_code")
+                    column_status = "status_code",
+                    column_group_id = "col_group_id")
   # Match names
   rpl <- match(x = names(api_names), table = names(args))
   # Replace names

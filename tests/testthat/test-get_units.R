@@ -26,8 +26,8 @@ test_that("get_units works", {
                           fail_msgs = c(err$lng_needed, err$lat_needed,
                                         err$age_both, err$lng_range,
                                         err$lat_range, err$age_order,
-                                        err$unused, err$class, err$column_status,
-                                        err$geom_age),
+                                        err$unused, err$class,
+                                        err$column_status, err$geom_age),
                           warn_args = list(column_id = -10),
                           col_no = 42)
   rmacrostrat_test_checks(fn = get_units,
@@ -57,8 +57,8 @@ test_that("get_units works", {
                           fail_msgs = c(err$lng_needed, err$lat_needed,
                                         err$age_both, err$lng_range,
                                         err$lat_range, err$age_order,
-                                        err$unused, err$class, err$column_status,
-                                        err$geom_age),
+                                        err$unused, err$class,
+                                        err$column_status, err$geom_age),
                           warn_args = list(column_id = -10),
                           col_no = 43)
 })
@@ -77,4 +77,11 @@ test_that("get_units optional outputs work", {
                                 sf::st_coordinates(top))))
   expect_warning(get_units(column_id = 17, geom_age = "top"),
                  "only used when `sf = TRUE`", fixed = TRUE)
+})
+
+test_that("get_units filters by column group", {
+  skip_if_offline(host = "macrostrat.org")
+  dat <- get_units(column_group_id = 17)
+  expect_true(nrow(dat) > 0)
+  expect_true(all(dat$col_id %in% def_columns(column_group_id = 17)$col_id))
 })

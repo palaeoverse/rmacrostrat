@@ -30,7 +30,15 @@ test_that("get_sections works", {
                           fail_msgs = c(err$lng_needed, err$lat_needed,
                                         err$age_both, err$lng_range,
                                         err$lat_range, err$age_order,
-                                        err$unused, err$class, err$column_status),
+                                        err$unused, err$class,
+                                        err$column_status),
                           warn_args = list(section_id = -50),
                           col_no = 12)
+})
+
+test_that("get_sections filters by column group", {
+  skip_if_offline(host = "macrostrat.org")
+  dat <- get_sections(column_group_id = 17)
+  expect_true(nrow(dat) > 0)
+  expect_true(all(dat$col_id %in% def_columns(column_group_id = 17)$col_id))
 })

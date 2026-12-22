@@ -38,6 +38,7 @@ get_sections(
   strat_name_concept_id = NULL,
   column_type = NULL,
   column_status = NULL,
+  column_group_id = NULL,
   adjacents = FALSE
 )
 }
@@ -155,6 +156,10 @@ given type (e.g., "column" or "section").}
 \item{column_status}{\code{character}. Filter sections to those in columns
 with one or more statuses ("active", "in process", or "obsolete"). If
 \code{NULL} (the default), only active columns are used.}
+
+\item{column_group_id}{\code{integer}. Filter sections to those in one
+or more column group(s) as specified by their unique identification
+number(s) (see \code{\link[=def_columns]{def_columns()}}).}
 
 \item{adjacents}{\code{logical}. If \code{column_id} or \code{lat}/\code{lng} is specified,
 should all sections that touch the specified column be returned? Defaults
