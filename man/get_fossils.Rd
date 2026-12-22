@@ -25,6 +25,7 @@ get_fossils(
   econ_class = NULL,
   project_id = NULL,
   strat_name_id = NULL,
+  strat_name_concept_id = NULL,
   sf = FALSE
 )
 }
@@ -99,6 +100,11 @@ Macrostrat project as specified by its unique identification number.}
 \item{strat_name_id}{\code{integer}. Filter PBDB collections to those
 containing a unit that matches one or more stratigraphic name(s) as
 specified by their unique identification number(s).}
+
+\item{strat_name_concept_id}{\code{integer}. Filter PBDB collections to
+those in units matching one or more stratigraphic name concept(s) as
+specified by their unique identification number(s) (see
+\code{\link[=def_strat_name_concepts]{def_strat_name_concepts()}}).}
 
 \item{sf}{\code{logical}. Should the results be returned as an \code{sf} object?
 Defaults to \code{FALSE}.}

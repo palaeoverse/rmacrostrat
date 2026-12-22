@@ -11,6 +11,9 @@
 #'   structure type (e.g., "fault") to return a definition for.
 #' @param structure_id \code{integer}. The unique idenfication number(s) of
 #'   geological structures(s) to return a definition for.
+#' @param structure_like \code{character}. A partial name of the geological
+#'   structure(s) to return a definition for (e.g., "cross" matches "cross
+#'   bedding").
 #' @return A \code{data.frame} containing the following columns:
 #' \itemize{
 #'   \item \code{structure_id}: The unique identification number of the
@@ -33,13 +36,15 @@
 #' @export
 #' @family defs_feat
 def_structures <- function(structure = NULL, structure_class = NULL,
-                           structure_type = NULL, structure_id = NULL) {
+                           structure_type = NULL, structure_id = NULL,
+                           structure_like = NULL) {
   # Error handling
   # Collect input arguments as a list
   args <- as.list(environment())
   # Check whether class of arguments is valid
   ref <- list(structure = "character", structure_class = "character",
-              structure_type = "character", structure_id = "integer")
+              structure_type = "character", structure_id = "integer",
+              structure_like = "character")
   check_arguments(x = args, ref = ref)
   # Get request
   dat <- GET_macrostrat(endpoint = "defs/structures", query = args,

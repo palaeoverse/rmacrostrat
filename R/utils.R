@@ -15,6 +15,21 @@ filter_args <- function(x, filter_null = TRUE, filter_false = TRUE) {
   x
 }
 
+#' Check that an argument takes one of a set of values (internal)
+#'
+#' @param x The argument value(s). \code{NULL} is always valid.
+#' @param name \code{character}. The argument name, for the error message.
+#' @param values \code{character}. The accepted values.
+#'
+#' @return \code{TRUE} (invisibly) if all values are valid; otherwise an error.
+#' @keywords internal
+check_values <- function(x, name, values) {
+  if (is.null(x) || all(x %in% values)) return(invisible(TRUE))
+  stop(paste0("`", name, "` must be one of: ",
+              paste0("\"", values, "\"", collapse = ", "), "."),
+       call. = FALSE)
+}
+
 #' Check if arguments are valid (internal)
 #'
 #' This function checks whether user arguments are valid

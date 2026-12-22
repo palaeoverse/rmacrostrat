@@ -77,9 +77,30 @@
 #' @param project_id \code{integer}. Filter units to those contained within
 #'   one or more Macrostrat project(s) as specified by their unique
 #'   identification number(s).
+#' @param strat_name_concept_id \code{integer}. Filter units to those
+#'   matching one or more stratigraphic name concept(s) as specified by their
+#'   unique identification number(s) (see [def_strat_name_concepts()]).
+#' @param column_type \code{character}. Filter units to those in columns of a
+#'   given type (e.g., "column" or "section").
+#' @param column_status \code{character}. Filter units to those in columns with
+#'   one or more statuses ("active", "in process", or "obsolete"). If
+#'   \code{NULL} (the default), only active columns are used.
+#' @param column_group_id \code{integer}. Filter units to those in one
+#'   or more column group(s) as specified by their unique identification
+#'   number(s) (see [def_columns()]).
 #' @param adjacents \code{logical}. If `column_id` or `lat`/`lng` is
 #'   specified, should all units that touch the specified column be returned?
 #'   Defaults to `FALSE`.
+#' @param show_position \code{logical}. Should the position of the top and
+#'   bottom of each unit within its section be returned (`t_pos` and `b_pos`)?
+#'   Defaults to `FALSE`.
+#' @param summarize_measures \code{logical}. Should the `measure` column
+#'   contain summary statistics for the measurements associated with each unit,
+#'   instead of their classes and types? Defaults to `FALSE`.
+#' @param geom_age \code{character}. If `sf` is `TRUE`, which coordinates to
+#'   use for each unit's geometry: "modern" (the present-day column centroid;
+#'   the default), "top" (the paleocoordinates at the unit's top age), or
+#'   "bottom" (the paleocoordinates at the unit's bottom age).
 #' @param sf \code{logical}. Should the results be returned as an `sf` object?
 #'   Defaults to `FALSE`.
 #'
@@ -152,6 +173,18 @@
 #'        \item \code{measure_type}: the type of measures (e.g., "minor
 #'          elements").
 #'      }
+#'      If `summarize_measures` is `TRUE`, it instead contains summary
+#'      statistics for each measurement type, with the following columns:
+#'      \itemize{
+#'        \item \code{measure_id}: The unique identification number of the
+#'          measurement type.
+#'        \item \code{measure}: The name of the measurement (e.g., "SiO2").
+#'        \item \code{mean}: The mean of the measurement values.
+#'        \item \code{stddev}: The standard deviation of the measurement
+#'          values.
+#'        \item \code{n}: The number of measurements.
+#'        \item \code{unit}: The units of the measurement values.
+#'      }
 #'    \item \code{notes}: Unit specific notes.
 #'    \item \code{color}: Recommended coloring for units based on dominant
 #'      lithology.
@@ -193,6 +226,10 @@
 #'    \item \code{b_plng}: The paleolongitude of the the centroid of the
 #'      column which the unit belongs to at bottom age (`clng` rotated to
 #'      `b_age`).
+#'    \item \code{t_pos}: The position of the top of the unit within its
+#'      section. Only returned if `show_position` is `TRUE`.
+#'    \item \code{b_pos}: The position of the bottom of the unit within its
+#'      section. Only returned if `show_position` is `TRUE`.
 #' }
 #'   If `sf` is `TRUE`, an `sf` object is returned instead, with a "geometry"
 #'   column that contains the spatial data instead of the `clat`/`clng` columns.
@@ -224,8 +261,12 @@ get_units <- function(unit_id = NULL, section_id = NULL, column_id = NULL,
                       environ = NULL, environ_id = NULL, environ_type = NULL,
                       environ_class = NULL, pbdb_collection_no = NULL,
                       econ = NULL, econ_id = NULL, econ_type = NULL,
-                      econ_class = NULL, project_id = NULL, adjacents = FALSE,
-                      sf = FALSE) {
+                      econ_class = NULL, project_id = NULL,
+                      strat_name_concept_id = NULL, column_type = NULL,
+                      column_status = NULL, column_group_id = NULL,
+                      adjacents = FALSE,
+                      show_position = FALSE, summarize_measures = FALSE,
+                      geom_age = NULL, sf = FALSE) {
   # Error handling
   # Collect input arguments as a list
   args <- as.list(environment())
@@ -244,7 +285,11 @@ get_units <- function(unit_id = NULL, section_id = NULL, column_id = NULL,
               pbdb_collection_no = "integer", econ = "character",
               econ_id = "integer", econ_type = "character",
               econ_class = "character", project_id = "integer",
-              adjacents = "logical", sf = "logical")
+              strat_name_concept_id = "integer", column_type = "character",
+              column_status = "character", column_group_id = "integer",
+              adjacents = "logical",
+              show_position = "logical", summarize_measures = "logical",
+              geom_age = "character", sf = "logical")
   # Check arguments
   check_arguments(x = args, ref = ref)
   # Check specific argument constraints
@@ -256,6 +301,13 @@ get_units <- function(unit_id = NULL, section_id = NULL, column_id = NULL,
     if (age_top > age_bottom) {
       stop("`age_top` must be younger/less than `age_bottom`.")
     }
+  }
+  # Check column status values
+  check_values(column_status, "column_status",
+               c("active", "in process", "obsolete"))
+  check_values(geom_age, "geom_age", c("modern", "top", "bottom"))
+  if (!is.null(geom_age) && !sf) {
+    warning("`geom_age` is only used when `sf = TRUE`.")
   }
   # Check lng/lat arguments
   if (!is.null(lng) && is.null(lat)) {
@@ -282,7 +334,9 @@ get_units <- function(unit_id = NULL, section_id = NULL, column_id = NULL,
                     lithology_class = "lith_class",
                     lithology_group = "lith_group", lithology_id = "lith_id",
                     lithology_type = "lith_type",
-                    pbdb_collection_no = "cltn_id")
+                    pbdb_collection_no = "cltn_id", column_type = "col_type",
+                    column_status = "status_code",
+                    column_group_id = "col_group_id")
   # Match names
   rpl <- match(x = names(api_names), table = names(args))
   # Replace names

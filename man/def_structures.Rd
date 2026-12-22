@@ -8,7 +8,8 @@ def_structures(
   structure = NULL,
   structure_class = NULL,
   structure_type = NULL,
-  structure_id = NULL
+  structure_id = NULL,
+  structure_like = NULL
 )
 }
 \arguments{
@@ -23,6 +24,10 @@ structure type (e.g., "fault") to return a definition for.}
 
 \item{structure_id}{\code{integer}. The unique idenfication number(s) of
 geological structures(s) to return a definition for.}
+
+\item{structure_like}{\code{character}. A partial name of the geological
+structure(s) to return a definition for (e.g., "cross" matches "cross
+bedding").}
 }
 \value{
 A \code{data.frame} containing the following columns:

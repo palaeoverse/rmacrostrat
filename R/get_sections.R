@@ -76,6 +76,17 @@
 #' @param project_id \code{integer}. Filter sections to those contained within
 #'   one or more Macrostrat project(s) as specified by their unique
 #'   identification number(s).
+#' @param strat_name_concept_id \code{integer}. Filter sections to those
+#'   matching one or more stratigraphic name concept(s) as specified by their
+#'   unique identification number(s) (see [def_strat_name_concepts()]).
+#' @param column_type \code{character}. Filter sections to those in columns of a
+#'   given type (e.g., "column" or "section").
+#' @param column_status \code{character}. Filter sections to those in columns
+#'   with one or more statuses ("active", "in process", or "obsolete"). If
+#'   \code{NULL} (the default), only active columns are used.
+#' @param column_group_id \code{integer}. Filter sections to those in one
+#'   or more column group(s) as specified by their unique identification
+#'   number(s) (see [def_columns()]).
 #' @param adjacents \code{logical}. If `column_id` or `lat`/`lng` is specified,
 #'   should all sections that touch the specified column be returned? Defaults
 #'   to `FALSE`.
@@ -163,7 +174,8 @@ get_sections <- function(section_id = NULL, column_id = NULL, unit_id = NULL,
     environ_class = NULL,
     pbdb_collection_no = NULL,
     econ = NULL, econ_id = NULL, econ_type = NULL, econ_class = NULL,
-    project_id = NULL, adjacents = FALSE) {
+    project_id = NULL, strat_name_concept_id = NULL, column_type = NULL,
+    column_status = NULL, column_group_id = NULL, adjacents = FALSE) {
 
   # Error handling
   # Check specific argument constraints
@@ -210,9 +222,14 @@ get_sections <- function(section_id = NULL, column_id = NULL, unit_id = NULL,
               pbdb_collection_no = "integer", econ = "character",
               econ_id = "integer", econ_type = "character",
               econ_class = "character", project_id = "integer",
+              strat_name_concept_id = "integer", column_type = "character",
+              column_status = "character", column_group_id = "integer",
               adjacents = "logical"
   )
   check_arguments(x = args, ref = ref)
+  # Check column status values
+  check_values(column_status, "column_status",
+               c("active", "in process", "obsolete"))
 
   # Set default for format
   format <- "json"
@@ -225,7 +242,9 @@ get_sections <- function(section_id = NULL, column_id = NULL, unit_id = NULL,
                     lithology_class = "lith_class",
                     lithology_group = "lith_group", lithology_id = "lith_id",
                     lithology_type = "lith_type",
-                    pbdb_collection_no = "cltn_id")
+                    pbdb_collection_no = "cltn_id", column_type = "col_type",
+                    column_status = "status_code",
+                    column_group_id = "col_group_id")
   # Match names
   rpl <- match(x = names(api_names), table = names(args))
   # Replace names

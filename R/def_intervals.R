@@ -6,6 +6,9 @@
 #'
 #' @param timescale \code{character}. The name of the desired timescale to
 #'   return a definition for (e.g., "international epochs").
+#' @param timescale_id \code{integer}. The unique identification number(s) of
+#'   the desired timescale(s) to return interval definitions for (see
+#'   [def_timescales()]).
 #' @param interval_name \code{character}. The name of the desired interval to
 #'   return a definition for.
 #' @param interval_id \code{integer}. The identification number(s) of the
@@ -74,7 +77,8 @@
 def_intervals <- function(timescale = NULL,
                           interval_name = NULL, interval_id = NULL,
                           age = NULL, age_top = NULL, age_bottom = NULL,
-                          rule = NULL, true_colors = NULL) {
+                          rule = NULL, true_colors = NULL,
+                          timescale_id = NULL) {
   # Error handling
   # Collect input arguments as a list
   args <- as.list(environment())
@@ -87,7 +91,8 @@ def_intervals <- function(timescale = NULL,
     age_top = "numeric",
     age_bottom = "numeric",
     rule = "character",
-    true_colors = "logical"
+    true_colors = "logical",
+    timescale_id = "integer"
   )
   check_arguments(x = args, ref = ref)
   # Recode names

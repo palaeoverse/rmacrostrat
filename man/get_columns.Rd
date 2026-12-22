@@ -34,6 +34,10 @@ get_columns(
   econ_type = NULL,
   econ_class = NULL,
   project_id = NULL,
+  strat_name_concept_id = NULL,
+  column_status = NULL,
+  column_group_id = NULL,
+  lithology_group = NULL,
   adjacents = FALSE,
   sf = FALSE
 )
@@ -136,6 +140,23 @@ commodity").}
 
 \item{project_id}{\code{integer}. Filter columns to those contained within a
 Macrostrat project as specified by its unique identification number.}
+
+\item{strat_name_concept_id}{\code{integer}. Filter columns to those
+matching one or more stratigraphic name concept(s) as specified by their
+unique identification number(s) (see \code{\link[=def_strat_name_concepts]{def_strat_name_concepts()}}).}
+
+\item{column_status}{\code{character}. Filter columns to those with one or
+more statuses ("active", "in process", or "obsolete"). If \code{NULL} (the
+default), only active columns are returned.}
+
+\item{column_group_id}{\code{integer}. Filter columns to those in one or
+more column group(s) as specified by their unique identification
+number(s) (see \code{\link[=def_columns]{def_columns()}}).}
+
+\item{lithology_group}{\code{character}. Filter columns to those containing
+a named lithology group (e.g., "sandstones", "mudrocks",
+"unconsolidated"). Older versions of the Macrostrat API ignore this
+filter.}
 
 \item{adjacents}{\code{logical}. If \code{column_id} or \code{lat}/\code{lng} is specified,
 should all columns that touch the specified column be returned? Defaults to

@@ -196,5 +196,8 @@ err <- list(
   lat_needed = "`lat` required if `lng` specified.",
   lng_needed = "`lng` required if `lat` specified.",
   age_both = "`age_top` and `age_bottom` must both be specified",
-  age_order = "`age_top` must be younger/less than `age_bottom`."
+  age_order = "`age_top` must be younger/less than `age_bottom`.",
+  page = "`last_id` must be specified when using `page_size`.",
+  column_status = "`column_status` must be one of",
+  geom_age = "`geom_age` must be one of"
 )

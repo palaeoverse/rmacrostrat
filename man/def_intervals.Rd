@@ -12,7 +12,8 @@ def_intervals(
   age_top = NULL,
   age_bottom = NULL,
   rule = NULL,
-  true_colors = NULL
+  true_colors = NULL,
+  timescale_id = NULL
 )
 }
 \arguments{
@@ -49,6 +50,10 @@ touching the range of \code{age_top} and \code{age_bottom}. If \code{age_top} an
 
 \item{true_colors}{\code{logical}. Should the original international time
 scale colors be returned? Defaults to \code{TRUE}.}
+
+\item{timescale_id}{\code{integer}. The unique identification number(s) of
+the desired timescale(s) to return interval definitions for (see
+\code{\link[=def_timescales]{def_timescales()}}).}
 }
 \value{
 A \code{data.frame} containing the following columns:

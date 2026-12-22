@@ -22,6 +22,10 @@
 #'   `max_lat`. Ignored if `point_id` is supplied.
 #' @param source_id \code{integer}. The unique identification number(s) of the
 #'   source(s) to filter the points by. Ignored if `point_id` is supplied.
+#' @param certainty \code{character}. Filter points to those whose certainty
+#'   field contains this text (fuzzy matching).
+#' @param comments \code{character}. Filter points to those whose comments
+#'   contain this text (fuzzy matching, e.g., "vertical").
 #' @param sf \code{logical}. Should the results be returned as an `sf` object?
 #'   Defaults to `TRUE`.
 #'
@@ -62,14 +66,17 @@
 get_map_points <- function(point_id = NULL, point_type = NULL,
                            min_lat = NULL, min_lng = NULL,
                            max_lat = NULL, max_lng = NULL,
-                           source_id = NULL, sf = TRUE) {
+                           source_id = NULL, certainty = NULL,
+                           comments = NULL, sf = TRUE) {
   # Error handling
   # Collect input arguments as a list
   args <- as.list(environment())
   # Check whether class of arguments is valid
   ref <- list(point_id = "integer", point_type = "character",
               min_lat = "integer", min_lng = "integer", max_lat = "integer",
-              max_lng = "integer", source_id = "integer", sf = "logical"
+              max_lng = "integer", source_id = "integer",
+              certainty = "character", comments = "character",
+              sf = "logical"
   )
   check_arguments(x = args, ref = ref)
   # Check geographic extents

@@ -72,6 +72,19 @@
 #'   commodity").
 #' @param project_id \code{integer}. Filter columns to those contained within a
 #'   Macrostrat project as specified by its unique identification number.
+#' @param strat_name_concept_id \code{integer}. Filter columns to those
+#'   matching one or more stratigraphic name concept(s) as specified by their
+#'   unique identification number(s) (see [def_strat_name_concepts()]).
+#' @param column_status \code{character}. Filter columns to those with one or
+#'   more statuses ("active", "in process", or "obsolete"). If \code{NULL} (the
+#'   default), only active columns are returned.
+#' @param column_group_id \code{integer}. Filter columns to those in one or
+#'   more column group(s) as specified by their unique identification
+#'   number(s) (see [def_columns()]).
+#' @param lithology_group \code{character}. Filter columns to those containing
+#'   a named lithology group (e.g., "sandstones", "mudrocks",
+#'   "unconsolidated"). Older versions of the Macrostrat API ignore this
+#'   filter.
 #' @param adjacents \code{logical}. If `column_id` or `lat`/`lng` is specified,
 #'   should all columns that touch the specified column be returned? Defaults to
 #'   `FALSE`.
@@ -189,7 +202,9 @@ get_columns <- function(
     environ = NULL, environ_id = NULL,
     environ_type = NULL, environ_class = NULL, pbdb_collection_no = NULL,
     econ = NULL, econ_id = NULL, econ_type = NULL, econ_class = NULL,
-    project_id = NULL, adjacents = FALSE, sf = FALSE) {
+    project_id = NULL, strat_name_concept_id = NULL, column_status = NULL,
+    column_group_id = NULL, lithology_group = NULL,
+    adjacents = FALSE, sf = FALSE) {
   # Error handling
   # Collect input arguments as a list
   args <- as.list(environment())
@@ -207,10 +222,15 @@ get_columns <- function(
     environ = "character", environ_id = "integer", environ_type = "character",
     environ_class = "character", pbdb_collection_no = "integer",
     econ = "character", econ_id = "integer", econ_type = "character",
-    econ_class = "character", project_id = "integer", adjacents = "logical",
-    sf = "logical"
+    econ_class = "character", project_id = "integer",
+    strat_name_concept_id = "integer", column_status = "character",
+    column_group_id = "integer", lithology_group = "character",
+    adjacents = "logical", sf = "logical"
   )
   check_arguments(x = args, ref = ref)
+  # Check column status values
+  check_values(column_status, "column_status",
+               c("active", "in process", "obsolete"))
   # Set default for format
   if (sf) format <- "geojson" else format <- "json"
   # Check specific argument constraints
@@ -242,7 +262,10 @@ get_columns <- function(
                  lithology_att_type = "lith_att_type",
                  lithology_class = "lith_class",
                  lithology_id = "lith_id", lithology_type = "lith_type",
-                 pbdb_collection_no = "cltn_id")
+                 pbdb_collection_no = "cltn_id",
+                 column_status = "status_code",
+                 column_group_id = "col_group_id",
+                 lithology_group = "lith_group")
   # Match names
   rpl <- match(x = names(api_names), table = names(args))
   # Replace names
